@@ -13,7 +13,7 @@
     "vincenty",
     "haversine"
   ],
-  "homepage": "https://github.com/clemdesign/typescript-tsgeo",
+  "homepage": "https://clemdesign.github.io/typescript-tsgeo/",
   "bugs": {
     "url": "https://github.com/clemdesign/typescript-tsgeo/issues"
   },
@@ -53,11 +53,16 @@
     "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/write-cjs-package.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "check:package": "publint --strict && attw --pack .",
-    "prepublishOnly": "npm run build && npm run check:package --dry-run=false"
+    "prepublishOnly": "npm run build && npm run check:package --dry-run=false",
+    "docs:dev": "vitepress dev documentation",
+    "docs:build": "vitepress build documentation",
+    "docs:preview": "vitepress preview documentation"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
     "publint": "^0.3.25",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.47"
   }
 }

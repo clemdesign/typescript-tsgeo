@@ -65,7 +65,3 @@ console.log('Polygon Area = ' + (polygon.getArea() / 1000000) + ' km²,\n' +
 This snippet display the following data:
 > Polygon Area = 17773.260742317438 km²,  
 > Perimeter = 742.16571 km
-
----
-
-[← Previous: Polyline](polyline.md) | [Contents](../README.md) | [Next: Simplify →](simplify.md)

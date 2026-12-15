@@ -47,7 +47,3 @@ console.log(polygon.format(new PolygonGeoJSON()));
 
 This snippet display the following data:
 > {"type":"Polygon","coordinates":[[[20,10],[40,20],[40,30],[20,30]]]}
-
----
-
-[← Previous: Polyline](polyline.md) | [Contents](../README.md)

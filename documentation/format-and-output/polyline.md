@@ -43,7 +43,3 @@ console.log(polyline.format(new PolylineGeoJSON()));
 
 This snippet display the following data:
 > {"type":"LineString","coordinates":[[13.5,52.5],[14.5,62.5]]}
-
----
-
-[← Previous: Coordinate](coordinate.md) | [Contents](../README.md) | [Next: Polygon →](polygon.md)

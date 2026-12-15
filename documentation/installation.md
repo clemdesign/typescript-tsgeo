@@ -30,7 +30,3 @@ If you want the **compiled javascript** version, build it from the unzipped repo
     npm run build
 
 The compiled files are then in `/dist/esm` (ES modules) and `/dist/cjs` (CommonJS).
-
----
-
-[← Previous: Introduction](README.md) | [Contents](README.md) | [Next: Geometry resources →](geometry-resources/README.md)

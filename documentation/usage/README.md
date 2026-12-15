@@ -40,7 +40,3 @@ More complex operations are possible. Please visit the following sections.
 - [Polyline](polyline.md)
 - [Polygon](polygon.md)
 - [Simplify](simplify.md)
-
----
-
-[← Previous: Ellipsoid](../geometry-resources/ellipsoid.md) | [Contents](../README.md) | [Next: Line length →](line-length.md)

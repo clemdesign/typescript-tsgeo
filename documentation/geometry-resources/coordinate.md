@@ -30,7 +30,7 @@ Return the longitude (number)
 
 > `getPoints()`
 
-Return an array with this `Coordinate` object (Array<Coordinate>)
+Return an array with this `Coordinate` object (`Array<Coordinate>`)
 
 > `getEllipsoid()`
 
@@ -57,7 +57,3 @@ Return true if _longitude_ is between -180° and 180°, otherwise false.
 > `isNumericInBounds(value: number, lower: number, upper: number)`
 
 Return true if _value_ is between _lower_ and _upper_, otherwise false.
-
----
-
-[← Previous: Geometry resources](README.md) | [Contents](../README.md) | [Next: Line →](line.md)

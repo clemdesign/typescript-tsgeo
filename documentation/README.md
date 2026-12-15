@@ -19,22 +19,18 @@ The project is hosted on Github:
 ## Contents
 
 - [Installation](installation.md)
-- [Geometry resources](geometry-resources/README.md)
+- [Geometry resources](geometry-resources/)
   - [Coordinate](geometry-resources/coordinate.md)
   - [Line](geometry-resources/line.md)
   - [Polyline](geometry-resources/polyline.md)
   - [Polygon](geometry-resources/polygon.md)
   - [Ellipsoid](geometry-resources/ellipsoid.md)
-- [Usage](usage/README.md)
+- [Usage](usage/)
   - [Line length](usage/line-length.md)
   - [Polyline](usage/polyline.md)
   - [Polygon](usage/polygon.md)
   - [Simplify](usage/simplify.md)
-- [Format and Output](format-and-output/README.md)
+- [Format and Output](format-and-output/)
   - [Coordinate](format-and-output/coordinate.md)
   - [Polyline](format-and-output/polyline.md)
   - [Polygon](format-and-output/polygon.md)
-
----
-
-[Next: Installation →](installation.md)

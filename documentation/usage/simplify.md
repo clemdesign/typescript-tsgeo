@@ -73,7 +73,3 @@ Return the simplified _polyline_ (`Polyline`). A polyline with less than 3 point
 > `simplifyGeometry(geometry: GeometryInterface)`
 
 Return the simplified _geometry_ (`GeometryInterface`). Accepts a `Polyline` or a `Polygon`; a polygon with 3 points or less is returned unchanged (as a copy). Any other geometry is returned as is.
-
----
-
-[← Previous: Polygon](polygon.md) | [Contents](../README.md) | [Next: Format and Output →](../format-and-output/README.md)

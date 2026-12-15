@@ -28,7 +28,7 @@ Return the second point (`Coordinate`).
 
 > `getPoints()`
 
-Return an array with the first and second point (Array<`Coordinate`>)
+Return an array with the first and second point (`Array<Coordinate>`)
 
 > `getLength(calculator: DistanceInterface)`
 
@@ -37,7 +37,3 @@ Return the length of `Line` (Distance between the first and second point) using 
 > `getReverse()`
 
 Return a `Line` of where the points are reversed (`Line`)
-
----
-
-[← Previous: Coordinate](coordinate.md) | [Contents](../README.md) | [Next: Polyline →](polyline.md)

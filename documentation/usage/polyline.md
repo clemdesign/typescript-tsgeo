@@ -63,7 +63,3 @@ console.log('Polyline length: ' +
 
 This snippet display the following data:
 > Polyline length: 401.88257600000003 kilometers
-
----
-
-[← Previous: Line length](line-length.md) | [Contents](../README.md) | [Next: Polygon →](polygon.md)

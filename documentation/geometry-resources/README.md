@@ -19,7 +19,3 @@ A Line consists of two coordinates, while polylines and polygons are built from 
 - [Polyline](polyline.md)
 - [Polygon](polygon.md)
 - [Ellipsoid](ellipsoid.md)
-
----
-
-[← Previous: Installation](../installation.md) | [Contents](../README.md) | [Next: Coordinate →](coordinate.md)

@@ -72,7 +72,3 @@ let coordinate = new Coordinate(18.911306, -155.678268);
 
 console.log(coordinate.format(new CoordinateGeoJSON()))         // Display "{"type":"Point","coordinates":[-155.678268,18.911306]}"
 ```
-
----
-
-[← Previous: Format and Output](README.md) | [Contents](../README.md) | [Next: Polyline →](polyline.md)

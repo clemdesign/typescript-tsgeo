@@ -29,7 +29,7 @@ This project is an adaptation of [phpgeo](https://github.com/mjaschen/phpgeo) of
 
 ## Documentation
 
-The complete documentation of **TsGeo** is available in the [`documentation/`](https://github.com/clemdesign/typescript-tsgeo/tree/master/documentation) directory of this repository.
+The complete documentation of **TsGeo** is available at **https://clemdesign.github.io/typescript-tsgeo/**.
 
 
 ## Installation
@@ -152,7 +152,7 @@ let simplified = processor.simplify(polyline);
 console.log(simplified.getNumberOfPoints()); // returns 2
 ```
 
-A bearing-based processor (`SimplifyBearing`) is also available, see the [documentation](https://github.com/clemdesign/typescript-tsgeo/tree/master/documentation/usage/simplify.md).
+A bearing-based processor (`SimplifyBearing`) is also available, see the [documentation](https://clemdesign.github.io/typescript-tsgeo/usage/simplify).
 
 ### Polygon contains a point (e.g. "GPS geofence")
 

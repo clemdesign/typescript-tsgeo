@@ -64,7 +64,3 @@ Return an `Ellipsoid` defined by _config_ array. _config_ shall have the followi
 - name
 - a
 - f
-
----
-
-[← Previous: Polygon](polygon.md) | [Contents](../README.md) | [Next: Usage →](../usage/README.md)

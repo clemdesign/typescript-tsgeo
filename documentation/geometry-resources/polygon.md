@@ -12,15 +12,15 @@ Add new `Coordinate` _point_ in the object .
 
 > `getPoints()`
 
-Return an array of all points (Array<`Coordinate`>)
+Return an array of all points (`Array<Coordinate>`)
 
 > `getLats()`
 
-Return an array of all latitudes (Array<number>)
+Return an array of all latitudes (`Array<number>`)
 
 > `getLngs()`
 
-Return an array of all longitudes (Array<number>)
+Return an array of all longitudes (`Array<number>`)
 
 > `getNumberOfPoints()`
 
@@ -32,7 +32,7 @@ Return a string of this `Polygon` object using the _formatter_ (string)
 
 > `getSegments()`
 
-Return a array of `Line` for each segment of `Polygon` object (Array<`Line`>)
+Return a array of `Line` for each segment of `Polygon` object (`Array<Line>`)
 
 > `containsGeometry(geometry: GeometryInterface)`
 
@@ -60,7 +60,3 @@ Return the area of the `Polygon` in square meter (m²). (number)
 > `getReverse()`
 
 Return a `Polygon` of where the points are reversed (`Polygon`)
-
----
-
-[← Previous: Polyline](polyline.md) | [Contents](../README.md) | [Next: Ellipsoid →](ellipsoid.md)

@@ -18,7 +18,3 @@ let line = new Line(
 
 console.log(line.getLength(new Vincenty())); // returns 13032.296
 ```
-
----
-
-[← Previous: Usage](README.md) | [Contents](../README.md) | [Next: Polyline →](polyline.md)

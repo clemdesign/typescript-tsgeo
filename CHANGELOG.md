@@ -6,6 +6,18 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 
 ## [Unreleased]
 
+### Added
+
+- Documentation site built with VitePress from `documentation/` and published on GitHub Pages: https://clemdesign.github.io/typescript-tsgeo/
+
+### Changed
+
+- `homepage` of the package points to the documentation site
+
+### Fixed
+
+- Documentation: `Array<…>` return types were hidden on GitHub (read as HTML tags)
+
 ## [2.0.0] - Unreleased
 
 Breaking release: the package now has a single entry point. See "Migrating from 1.x" below.
