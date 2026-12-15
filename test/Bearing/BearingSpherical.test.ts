@@ -83,4 +83,16 @@ describe('BearingSpherical', () => {
   it('calculateDestination() keeps the longitude in [-180, 180]', () => {
     assertPosition(bearing.calculateDestination(new Coordinate(0, 179.9), 90, 50000), 0, -179.65084, 0.001);
   });
+
+  it('calculateDestination() from the bounds always returns a valid coordinate', () => {
+    // The constructor of Coordinate throws a RangeError out of bounds.
+    for (const [lat, lng] of [[0, 180], [0, -180], [90, 0], [-90, 0], [89.9999, 179.9999], [-89.9999, -179.9999]]) {
+      for (let angle = 0; angle < 360; angle += 15) {
+        for (const distance of [0, 1, 1000, 1000000, 20000000]) {
+          const destination = bearing.calculateDestination(new Coordinate(lat, lng), angle, distance);
+          assert.ok(Math.abs(destination.getLat()) <= 90 && Math.abs(destination.getLng()) <= 180);
+        }
+      }
+    }
+  });
 });

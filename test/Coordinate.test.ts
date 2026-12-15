@@ -56,10 +56,33 @@ describe('Coordinate', () => {
     assert.equal(coordinate.format(formatter), '52.5|13.5');
   });
 
-  it('rejects an out-of-range latitude or longitude', {todo: 'known bug'}, () => {
+  it('rejects an out-of-range latitude or longitude', () => {
     assert.throws(() => new Coordinate(90.1, 0), RangeError);
     assert.throws(() => new Coordinate(-90.1, 0), RangeError);
     assert.throws(() => new Coordinate(0, 180.1), RangeError);
     assert.throws(() => new Coordinate(0, -180.1), RangeError);
+    assert.throws(() => new Coordinate(100, 200), RangeError);
+  });
+
+  it('rejects NaN and infinite values', () => {
+    for (const value of [NaN, Infinity, -Infinity]) {
+      assert.throws(() => new Coordinate(value, 0), RangeError);
+      assert.throws(() => new Coordinate(0, value), RangeError);
+    }
+  });
+
+  it('the error message gives the invalid value and the bounds', () => {
+    assert.throws(() => new Coordinate(100, 0), {
+      name: 'RangeError',
+      message: 'Invalid latitude 100: expected a number between -90 and 90'
+    });
+    assert.throws(() => new Coordinate(0, 200), {
+      name: 'RangeError',
+      message: 'Invalid longitude 200: expected a number between -180 and 180'
+    });
+    assert.throws(() => new Coordinate(0, NaN), {
+      name: 'RangeError',
+      message: 'Invalid longitude NaN: expected a number between -180 and 180'
+    });
   });
 });

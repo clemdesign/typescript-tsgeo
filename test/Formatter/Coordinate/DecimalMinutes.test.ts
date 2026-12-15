@@ -82,7 +82,19 @@ describe('DecimalMinutes', () => {
     assert.throws(() => new DecimalMinutes().setUnits('foo'), RangeError);
   });
 
-  it('format() never shows 60 minutes', {todo: 'known bug'}, () => {
-    assert.equal(new DecimalMinutes().format(new Coordinate(52.9999999, 13.99999999)), '53° 00.000′ 014° 00.000′');
+  it('format() never shows 60 minutes', () => {
+    assert.equal(new DecimalMinutes().format(new Coordinate(52.9999999, 13.99999999)), '53° 0.000′ 014° 0.000′');
+  });
+
+  it('format() carries over according to setDigits()', () => {
+    const formatter = new DecimalMinutes().setDigits(1);
+    assert.equal(formatter.format(new Coordinate(52.9995, 13.9995)), '53° 0.0′ 014° 0.0′');
+    assert.equal(formatter.format(new Coordinate(52.99, 13.99)), '52° 59.4′ 013° 59.4′');
+    assert.equal(new DecimalMinutes().setDigits(0).format(new Coordinate(52.995, 13.995)), '53° 0′ 014° 0′');
+  });
+
+  it('format() carries over in the southern and western hemispheres', () => {
+    assert.equal(new DecimalMinutes().format(new Coordinate(-52.9999999, -179.9999999)), '-53° 0.000′ -180° 0.000′');
+    assert.equal(new DecimalMinutes().useCardinalLetters(true).format(new Coordinate(-52.9999999, -13.99999999)), '53° 0.000′ S 014° 0.000′ W');
   });
 });

@@ -61,40 +61,38 @@ export class DMS implements FormatterInterface {
    * @returns {string}
    */
   format(coordinate: Coordinate): string {
-    let lat = coordinate.getLat();
-    let lng = coordinate.getLng();
+    const lat = coordinate.getLat();
+    const lng = coordinate.getLng();
 
-    let latValue = Math.abs(lat);
-    let latDegrees = Math.trunc(latValue);
+    // Round the total number of seconds before splitting it, so that
+    // a rounded value carries over to the minutes and degrees (never 60″).
+    const latTotalSeconds = Math.round(Math.abs(lat) * 3600);
+    const latDegrees      = Math.trunc(latTotalSeconds / 3600);
+    const latMinutes      = Math.trunc((latTotalSeconds % 3600) / 60);
+    const latSeconds      = latTotalSeconds % 60;
 
-    let latMinutesDecimal = latValue - latDegrees;
-    let latMinutes        = Math.trunc(60 * latMinutesDecimal);
-    let latSeconds        = 60 * (60 * latMinutesDecimal - latMinutes);
-
-    let lngValue   = Math.abs(lng);
-    let lngDegrees = Math.trunc(lngValue);
-
-    let lngMinutesDecimal = lngValue - lngDegrees;
-    let lngMinutes        = Math.trunc(60 * lngMinutesDecimal);
-    let lngSeconds        = 60 * (60 * lngMinutesDecimal - lngMinutes);
+    const lngTotalSeconds = Math.round(Math.abs(lng) * 3600);
+    const lngDegrees      = Math.trunc(lngTotalSeconds / 3600);
+    const lngMinutes      = Math.trunc((lngTotalSeconds % 3600) / 60);
+    const lngSeconds      = lngTotalSeconds % 60;
 
     const units = (this.units as any)[this.unitType];
 
     return this.getLatPrefix(lat) +
-      StringMore.pad(Math.abs(latDegrees),2) +
+      StringMore.pad(latDegrees, 2) +
      units['deg'] + " " +
       StringMore.pad(latMinutes, 2) +
      units['min'] + " " +
-      StringMore.pad(Math.round(latSeconds), 2) +
+      StringMore.pad(latSeconds, 2) +
      units['sec'] +
       this.getLatSuffix(lat) +
       this.separator +
       this.getLngPrefix(lng) +
-      StringMore.pad(Math.abs(lngDegrees), 3) +
+      StringMore.pad(lngDegrees, 3) +
      units['deg'] + " " +
       StringMore.pad(lngMinutes, 2) +
      units['min'] + " " +
-      StringMore.pad(Math.round(lngSeconds), 2) +
+      StringMore.pad(lngSeconds, 2) +
      units['sec'] +
       this.getLngSuffix(lng);
   }

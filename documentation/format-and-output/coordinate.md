@@ -63,6 +63,8 @@ console.log(coordinate.format(formatter))         // Display "18° 54' 41" N, 15
 
 `setUnits()` of `DecimalMinutes` and `DMS` accepts `UNITS_UTF8` (default) or `UNITS_ASCII`; any other value throws a `RangeError`.
 
+The value is rounded before it is split into degrees, minutes and seconds: `DMS` rounds to the second and `DecimalMinutes` to the number of decimals of `setDigits()`, and the rounding carries over to the next minute or degree. `new Coordinate(10.9999999, 20.9999999)` gives `11° 00′ 00″ 021° 00′ 00″` with `DMS` and `11° 0.000′ 021° 0.000′` with `DecimalMinutes`, never 60 seconds or 60 minutes.
+
 ### GeoJSON
 
 ```typescript

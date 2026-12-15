@@ -69,36 +69,43 @@ export class DecimalMinutes implements FormatterInterface {
    * @returns {string}
    */
   format(coordinate: Coordinate): string {
-    let lat = coordinate.getLat();
-    let lng = coordinate.getLng();
+    const lat = coordinate.getLat();
+    const lng = coordinate.getLng();
 
-    let latValue = Math.abs(lat);
-    let latDegrees = Math.trunc(latValue);
-
-    let latMinutesDecimal = latValue - latDegrees;
-    let latMinutes        = 60 * latMinutesDecimal;
-
-    let lngValue   = Math.abs(lng);
-    let lngDegrees = Math.trunc(lngValue);
-
-    let lngMinutesDecimal = lngValue - lngDegrees;
-    let lngMinutes        = 60 * lngMinutesDecimal;
+    const [latDegrees, latMinutes] = this.splitDegrees(lat);
+    const [lngDegrees, lngMinutes] = this.splitDegrees(lng);
 
     const units = (this.units as any)[this.unitType];
 
     return this.getLatPrefix(lat) +
-      StringMore.pad(Math.abs(latDegrees),2) +
+      StringMore.pad(latDegrees, 2) +
       units['deg'] + " " +
       StringMore.number_format(latMinutes, this.digits, this.decimalPoint, this.decimalPoint) +
       units['min'] +
       this.getLatSuffix(lat) +
       this.separator +
       this.getLngPrefix(lng) +
-      StringMore.pad(Math.abs(lngDegrees), 3) +
+      StringMore.pad(lngDegrees, 3) +
       units['deg'] + " " +
       StringMore.number_format(lngMinutes, this.digits, this.decimalPoint, this.decimalPoint) +
       units['min'] +
       this.getLngSuffix(lng);
+  }
+
+  /**
+   * Splits the absolute value into whole degrees and minutes, the minutes
+   * being rounded to the number of decimals first: a value rounded to
+   * 60 minutes carries over to the next degree.
+   *
+   * @param {number} value
+   * @returns {[number, number]} degrees and minutes
+   */
+  protected splitDegrees(value: number): [number, number] {
+    const factor    = Math.pow(10, Math.abs(this.digits));
+    const total     = Math.round(Math.abs(value) * 60 * factor);
+    const perDegree = 60 * factor;
+
+    return [Math.trunc(total / perDegree), (total % perDegree) / factor];
   }
 
   /**

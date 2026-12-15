@@ -20,6 +20,13 @@ The Ellipsoid is a representation of an approximated shape of the earth and is a
 
 Build a `Coordinate` object with latitude _lat_ and longitude _lng_ according to the _Ellipsoid_.
 
+Throws a `RangeError` if _lat_ is not between -90 and 90, if _lng_ is not between -180 and 180 (bounds included), or if one of them is `NaN` or infinite (see [Errors](../usage/errors.md)):
+
+```typescript
+new Coordinate(90, -180);   // valid: the bounds are accepted
+new Coordinate(100, 0);     // throws RangeError: Invalid latitude 100: expected a number between -90 and 90
+```
+
 > `getLat()`
 
 Return the latitude (number)
@@ -56,4 +63,4 @@ Return true if _longitude_ is between -180° and 180°, otherwise false.
 
 > `isNumericInBounds(value: number, lower: number, upper: number)`
 
-Return true if _value_ is between _lower_ and _upper_, otherwise false.
+Return true if _value_ is a finite number between _lower_ and _upper_ (bounds included), otherwise false.

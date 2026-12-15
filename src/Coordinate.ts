@@ -23,8 +23,17 @@ export class Coordinate implements GeometryInterface {
    * @param {number} lat -90.0 .. +90.0
    * @param {number} lng -180.0 .. +180.0
    * @param {Ellipsoid} ellipsoid if omitted, WGS-84 is used
+   * @throws {RangeError} if the latitude or the longitude is out of bounds, NaN or infinite
    */
   constructor(lat: number, lng: number, ellipsoid: Ellipsoid | null = null) {
+    if (!Coordinate.isValidLatitude(lat)) {
+      throw new RangeError(`Invalid latitude ${lat}: expected a number between -90 and 90`);
+    }
+
+    if (!Coordinate.isValidLongitude(lng)) {
+      throw new RangeError(`Invalid longitude ${lng}: expected a number between -180 and 180`);
+    }
+
     this.lat = lat;
     this.lng = lng;
 
@@ -107,7 +116,7 @@ export class Coordinate implements GeometryInterface {
   }
 
   /**
-   * Checks if the given value is between lower
+   * Checks if the given value is a finite number between lower
    * and upper bounds (including the bounds values).
    *
    * @param {number} value
@@ -116,6 +125,6 @@ export class Coordinate implements GeometryInterface {
    * @returns {boolean}
    */
   protected static isNumericInBounds(value: number, lower: number, upper: number): boolean {
-    return !(value < lower || value > upper);
+    return Number.isFinite(value) && value >= lower && value <= upper;
   }
 }

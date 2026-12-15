@@ -70,7 +70,21 @@ describe('DMS', () => {
     assert.throws(() => new DMS().setUnits('foo'), RangeError);
   });
 
-  it('format() never shows 60 seconds', {todo: 'known bug'}, () => {
+  it('format() never shows 60 seconds', () => {
     assert.equal(new DMS().format(new Coordinate(10.9999999, 20.9999999)), '11° 00′ 00″ 021° 00′ 00″');
+  });
+
+  it('format() carries a rounded second over to the minutes', () => {
+    assert.equal(new DMS().format(new Coordinate(43.05, 1.01)), '43° 03′ 00″ 001° 00′ 36″');
+    assert.equal(new DMS().format(new Coordinate(10.4999999, 20.4999999)), '10° 30′ 00″ 020° 30′ 00″');
+  });
+
+  it('format() carries over in the southern and western hemispheres', () => {
+    assert.equal(new DMS().format(new Coordinate(-10.9999999, -20.9999999)), '-11° 00′ 00″ -021° 00′ 00″');
+    assert.equal(new DMS().useCardinalLetters(true).format(new Coordinate(-10.9999999, -179.9999999)), '11° 00′ 00″ S 180° 00′ 00″ W');
+  });
+
+  it('format() keeps the sign of a value rounded to zero', () => {
+    assert.equal(new DMS().format(new Coordinate(-0.00001, -0.00001)), '-00° 00′ 00″ -000° 00′ 00″');
   });
 });

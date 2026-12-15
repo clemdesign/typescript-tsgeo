@@ -58,8 +58,21 @@ point1.getDistance(point2, new Vincenty()); // throws NotMatchingEllipsoidError
 
 An invalid argument throws a standard `RangeError`:
 
+- `new Coordinate(lat, lng)` with a latitude outside [-90, 90], a longitude outside [-180, 180], `NaN` or an infinite value
 - `Ellipsoid.createDefault(name)` with a name other than `'WGS-84'` or `'GRS-80'`
 - `setUnits(type)` of `DecimalMinutes` and `DMS` with a type other than `UNITS_UTF8` or `UNITS_ASCII`
+
+```typescript
+import {Coordinate} from "tsgeo";
+
+/* Add the following in a method of TS class */
+
+try {
+  new Coordinate(100, 200);
+} catch (error) {
+  // RangeError: Invalid latitude 100: expected a number between -90 and 90
+}
+```
 
 ## Equal points
 

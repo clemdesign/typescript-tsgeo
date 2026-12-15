@@ -33,6 +33,7 @@ Breaking release: the package now has a single entry point. See "Migrating from 
 - **Breaking**: `setUnits()` of `DecimalMinutes` and `DMS` throws a `RangeError` for an unknown units type; it returned `null`. Its return type is now `DecimalMinutes` / `DMS`, so it can be chained
 - **Breaking**: `Polygon.getArea()` returns the area on the sphere (spherical excess, great circle edges) instead of a planar approximation centred on the first point: the result no longer depends on the first point nor on the direction of the points (documentation example: 17 773.26 → 17 805.02 km²)
 - **Breaking**: the GeoJSON output of `Polygon` closes the ring (the first point is repeated at the end), as RFC 7946 requires
+- **Breaking**: the constructor of `Coordinate` throws a `RangeError` for a latitude outside [-90, 90], a longitude outside [-180, 180], `NaN` or an infinite value; it accepted any number. Check or normalise the values before creating the coordinate
 - `package.json` is at the repository root; `dist/` is no longer versioned and is built before each publication
 - TypeScript 2.5 → 7.0
 - `Ellipsoid.createDefault()` throws a `RangeError` naming the accepted ellipsoids for an unknown name (it threw an unclear `TypeError`)
@@ -54,6 +55,7 @@ Breaking release: the package now has a single entry point. See "Migrating from 
 - `BearingSpherical.calculateDestination()` returned a coordinate on the default ellipsoid (WGS-84) instead of the ellipsoid of the start point
 - `SimplifyBearing` gave wrong results on tracks with repeated points (a stop on a GPS track): consecutive equal points are now removed first
 - Documentation: `Array<…>` return types were hidden on GitHub (read as HTML tags)
+- `DMS` and `DecimalMinutes` could display 60 seconds or 60 minutes (`10° 59′ 60″`, `52° 60.000′`): the value is now rounded before being split, and the rounding carries over to the minutes and degrees (`11° 00′ 00″`, `53° 0.000′`)
 
 ### Migrating from 1.x
 
