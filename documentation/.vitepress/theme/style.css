@@ -1,0 +1,480 @@
+/* Interactive demos of the documentation site.
+   Built on the VitePress CSS variables, so that light and dark themes work. */
+
+.demo {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+
+.demo.compact {
+  padding: 16px;
+}
+
+.demo h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo .demo-subtitle {
+  margin-top: 24px;
+}
+
+/* --- Controls ------------------------------------------------------------- */
+
+.demo-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.demo-toolbar {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.demo-row > * {
+  flex: 1 1 240px;
+}
+
+.demo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.demo-field > span {
+  font-weight: 500;
+}
+
+.demo fieldset {
+  margin: 0;
+  padding: 8px 12px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.demo legend {
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 14px;
+}
+
+.demo-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo-position {
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 14px;
+}
+
+.demo-position .demo-error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.demo-position.invalid input {
+  border-color: var(--vp-c-danger-1);
+}
+
+.demo input[type='number'],
+.demo input[type='text'],
+.demo select {
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+}
+
+.demo select {
+  cursor: pointer;
+}
+
+.demo input[type='range'] {
+  width: 100%;
+  accent-color: var(--vp-c-brand-1);
+}
+
+.demo input:focus-visible,
+.demo select:focus-visible,
+.demo button:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 1px;
+}
+
+.demo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.demo-buttons label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo button {
+  padding: 4px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.demo button:hover:not(:disabled) {
+  border-color: var(--vp-c-brand-1);
+}
+
+.demo button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.demo-tabs {
+  display: inline-flex;
+  margin-bottom: 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.demo .demo-tabs button {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.demo .demo-tabs button.active {
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.demo-toolbar .demo-tabs {
+  margin-bottom: 0;
+}
+
+/* --- Layout --------------------------------------------------------------- */
+
+.demo-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.demo-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.demo-columns section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.demo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+}
+
+.demo-card-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 13px;
+}
+
+.demo-card-options label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.demo-card-options input[type='number'] {
+  width: 56px;
+}
+
+@media (max-width: 768px) {
+  .demo {
+    padding: 12px;
+  }
+
+  .demo-split,
+  .demo-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Results -------------------------------------------------------------- */
+
+.demo-output {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--vp-code-block-bg);
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.demo .demo-code {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--vp-code-block-bg);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.demo .demo-code code {
+  padding: 0;
+  background: none;
+  color: var(--vp-c-text-2);
+}
+
+.demo-table-wrapper {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.vp-doc .demo-table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-size: 14px;
+}
+
+.vp-doc .demo-table caption {
+  margin-bottom: 6px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.vp-doc .demo-table th,
+.vp-doc .demo-table td {
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.vp-doc .demo-table td {
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  text-align: right;
+}
+
+.vp-doc .demo-table tbody th {
+  text-align: left;
+  font-weight: 500;
+}
+
+.vp-doc .demo-table tr.strong th,
+.vp-doc .demo-table tr.strong td {
+  font-weight: 700;
+}
+
+.vp-doc .demo-table tr.warning th,
+.vp-doc .demo-table tr.warning td {
+  color: var(--vp-c-warning-1);
+}
+
+.demo-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+}
+
+.demo-facts > div {
+  padding: 10px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+}
+
+.vp-doc .demo-facts dt {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .demo-facts dd {
+  margin: 4px 0 0;
+  font-family: var(--vp-font-family-mono);
+  font-size: 14px;
+}
+
+.demo-yes {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.demo-no {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.demo-details {
+  margin-top: 16px;
+}
+
+.demo-details summary {
+  cursor: pointer;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+/* --- Messages ------------------------------------------------------------- */
+
+.vp-doc .demo-hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+}
+
+.vp-doc .demo-error {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--vp-c-danger-1);
+}
+
+.vp-doc .demo-warning {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--vp-c-warning-1);
+  border-radius: 6px;
+  background: var(--vp-c-warning-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.demo-muted {
+  color: var(--vp-c-text-3);
+}
+
+.demo-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+/* --- Map ------------------------------------------------------------------ */
+
+.geo-map {
+  position: relative;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow: hidden;
+  /* Leaflet panes use z-index up to 1000: keep them under the VitePress navigation bar */
+  z-index: 0;
+  isolation: isolate;
+}
+
+.geo-map-canvas {
+  width: 100%;
+  height: 100%;
+  background: var(--vp-c-bg-alt);
+}
+
+.geo-map-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vp-c-text-2);
+  font-size: 14px;
+}
+
+.dark .geo-map .leaflet-tile-pane {
+  filter: brightness(0.85) contrast(0.95);
+}
+
+.vp-doc .geo-map a {
+  text-decoration: none;
+}
+
+.geo-map-pin-wrapper {
+  background: none;
+  border: none;
+}
+
+.geo-map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--pin-color);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 45%);
+  color: #fff;
+  font: 700 11px/1 var(--vp-font-family-base);
+}
+
+.geo-map-pin.small {
+  border-width: 1.5px;
+  font-size: 0;
+}
+
+.geo-map-pin.draggable {
+  cursor: grab;
+}

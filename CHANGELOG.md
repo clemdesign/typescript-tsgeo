@@ -9,6 +9,7 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 ### Added
 
 - Documentation site built with VitePress from `documentation/` and published on GitHub Pages: https://clemdesign.github.io/typescript-tsgeo/
+- Interactive demo on the documentation site (Demo section), comparing the methods side by side: distances, bearings, formatting, polyline and polygon, simplification
 
 ### Changed
 
