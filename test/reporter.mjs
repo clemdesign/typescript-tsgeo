@@ -1,8 +1,8 @@
 /**
  * Test reporter for `npm test` and `npm run test:coverage`.
  *
- * Like Node's "spec" reporter, but a `todo` test (a known bug, see
- * docs/known-bugs.md) is shown on one line: its expected failure is not
+ * Like Node's "spec" reporter, but a `todo` test (a known bug of the
+ * library, not fixed yet) is shown on one line: its expected failure is not
  * printed as an error. Real failures are printed in full, after the tree.
  */
 import {inspect} from 'node:util';

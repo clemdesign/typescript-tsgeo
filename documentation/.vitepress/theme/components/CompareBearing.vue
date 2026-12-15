@@ -41,12 +41,12 @@ function coordinate(position: LatLng): Coordinate {
   return new Coordinate(position.lat, position.lng);
 }
 
-/** BearingEllipsoidal returns -999 when Vincenty's inverse formula does not converge (BUG-021). */
+/** BearingEllipsoidal returns -999 when Vincenty's inverse formula does not converge. */
 function isFailure(value: number): boolean {
   return value === -999 || !Number.isFinite(value);
 }
 
-/** Result of a library call that may throw (BUG-019, BUG-023). */
+/** Result of a library call that may throw. */
 type Attempt<T> = {ok: true; value: T} | {ok: false; error: string};
 
 function attempt<T>(call: () => T): Attempt<T> {
@@ -68,7 +68,7 @@ function isValidBearing(result: Attempt<number>): result is {ok: true; value: nu
   return result.ok && !isFailure(result.value);
 }
 
-/** Set when a BearingSpherical method threw an error (BUG-023). */
+/** Set when a BearingSpherical method threw an error. */
 const sphericalError = computed(() => {
   const inverseResult = mode.value === 'inverse' ? inverse.value : null;
   const directResult = mode.value === 'direct' ? direct.value : null;
@@ -124,7 +124,7 @@ const direct = computed(() => {
   const start = coordinate(pointA.value);
   const distance = distanceKm.value * 1000;
   const sphericalDestination = spherical.calculateDestination(start, bearing.value, distance);
-  // BearingEllipsoidal throws null when the direct formula does not converge (BUG-019)
+  // BearingEllipsoidal throws null when the direct formula does not converge
   const ellipsoidalDestination = attempt(() => ellipsoidal.calculateDestination(start, bearing.value, distance));
   const ellipsoidalFinal = attempt(() => ellipsoidal.calculateDestinationFinalBearing(start, bearing.value, distance));
   const sphericalPosition = {lat: sphericalDestination.getLat(), lng: normalizeLng(sphericalDestination.getLng())};

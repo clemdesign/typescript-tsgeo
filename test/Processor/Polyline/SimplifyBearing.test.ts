@@ -60,7 +60,7 @@ describe('SimplifyBearing', () => {
     assert.equal(new SimplifyBearing(10).simplifyGeometry(point), point);
   });
 
-  it('BUG-028: a turn on a repeated point is kept', {todo: 'BUG-028'}, () => {
+  it('a turn on a repeated point is kept', {todo: 'known bug'}, () => {
     // north, the same point twice (GPS stop), then east: the corner must stay
     const source = polyline([[52.5, 13.5], [52.6, 13.5], [52.6, 13.5], [52.6, 13.7]]);
     const simplified = new SimplifyBearing(10).simplify(source);

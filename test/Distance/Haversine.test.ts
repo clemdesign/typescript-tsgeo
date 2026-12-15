@@ -37,7 +37,7 @@ describe('Haversine', () => {
     assertClose(haversine.getDistance(new Coordinate(0, 0, sphere), new Coordinate(0, 90, sphere)), 1000 * Math.PI / 2, 0.0005);
   });
 
-  it('BUG-026: getDistance() throws NotMatchingEllipsoidError for different ellipsoids', {todo: 'BUG-026'}, () => {
+  it('getDistance() throws NotMatchingEllipsoidError for different ellipsoids', {todo: 'known bug'}, () => {
     const grs80 = new Coordinate(52.6, 13.4, Ellipsoid.createDefault('GRS-80'));
     assertThrowsNamed(() => haversine.getDistance(new Coordinate(52.5, 13.5), grs80), 'NotMatchingEllipsoidError');
   });

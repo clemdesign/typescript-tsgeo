@@ -63,7 +63,7 @@ describe('Polygon', () => {
     assertClose(reverse, area, 1e-3);
   });
 
-  it('BUG-033: getArea() does not depend on the first point', {todo: 'BUG-033 (À trier)'}, () => {
+  it('getArea() does not depend on the first point', {todo: 'known bug'}, () => {
     const shape = polygon(SAMPLE_POINTS);
     assertClose(shape.getReverse().getArea(), shape.getArea(), 1);
   });

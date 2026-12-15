@@ -74,11 +74,11 @@ describe('DecimalMinutes', () => {
     assert.equal(formatter.getLngSuffix(-1), ' W');
   });
 
-  it('BUG-027: setUnits() rejects an unknown unit type', {todo: 'BUG-027'}, () => {
+  it('setUnits() rejects an unknown unit type', {todo: 'known bug'}, () => {
     assert.throws(() => new DecimalMinutes().setUnits('foo'), RangeError);
   });
 
-  it('BUG-029: format() never shows 60 minutes', {todo: 'BUG-029 (À trier)'}, () => {
+  it('format() never shows 60 minutes', {todo: 'known bug'}, () => {
     assert.equal(new DecimalMinutes().format(new Coordinate(52.9999999, 13.99999999)), '53° 00.000′ 014° 00.000′');
   });
 });

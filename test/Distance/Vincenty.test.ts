@@ -43,11 +43,11 @@ describe('Vincenty', () => {
     assert.ok(Math.abs(distance - wgs84 - 165.5) < 0.1, `Clarke 1866 vs WGS-84: ${distance - wgs84} m`);
   });
 
-  it('BUG-018: getDistance() throws NotConvergingError for nearly antipodal points', {todo: 'BUG-018'}, () => {
+  it('getDistance() throws NotConvergingError for nearly antipodal points', {todo: 'known bug'}, () => {
     assertThrowsNamed(() => vincenty.getDistance(...NEAR_ANTIPODAL), 'NotConvergingError');
   });
 
-  it('BUG-026: getDistance() throws NotMatchingEllipsoidError for different ellipsoids', {todo: 'BUG-026'}, () => {
+  it('getDistance() throws NotMatchingEllipsoidError for different ellipsoids', {todo: 'known bug'}, () => {
     const grs80 = new Coordinate(52.6, 13.4, Ellipsoid.createDefault('GRS-80'));
     assertThrowsNamed(() => vincenty.getDistance(new Coordinate(52.5, 13.5), grs80), 'NotMatchingEllipsoidError');
   });

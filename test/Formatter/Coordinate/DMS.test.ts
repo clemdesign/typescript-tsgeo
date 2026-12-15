@@ -62,11 +62,11 @@ describe('DMS', () => {
     assert.equal(formatter.getLngSuffix(-1), ' W');
   });
 
-  it('BUG-027: setUnits() rejects an unknown unit type', {todo: 'BUG-027'}, () => {
+  it('setUnits() rejects an unknown unit type', {todo: 'known bug'}, () => {
     assert.throws(() => new DMS().setUnits('foo'), RangeError);
   });
 
-  it('BUG-029: format() never shows 60 seconds', {todo: 'BUG-029 (À trier)'}, () => {
+  it('format() never shows 60 seconds', {todo: 'known bug'}, () => {
     assert.equal(new DMS().format(new Coordinate(10.9999999, 20.9999999)), '11° 00′ 00″ 021° 00′ 00″');
   });
 });

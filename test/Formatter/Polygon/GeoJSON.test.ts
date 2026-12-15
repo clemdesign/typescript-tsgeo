@@ -23,14 +23,14 @@ describe('PolygonGeoJSON', () => {
     assert.equal(shape.format(new PolygonGeoJSON()), new PolygonGeoJSON().format(shape));
   });
 
-  it('BUG-024: format() closes the ring (RFC 7946)', {todo: 'BUG-024'}, () => {
+  it('format() closes the ring (RFC 7946)', {todo: 'known bug'}, () => {
     assert.equal(
       new PolygonGeoJSON().format(polygon(square)),
       '{"type":"Polygon","coordinates":[[[20,10],[40,20],[40,30],[20,30],[20,10]]]}'
     );
   });
 
-  // Passes today; guards the BUG-024 fix against adding the first point twice.
+  // Passes today; guards the fix of the open ring against adding the first point twice.
   it('format() of an already closed polygon does not repeat its first point', () => {
     const json = JSON.parse(new PolygonGeoJSON().format(polygon([...square, [10, 20]])));
     assert.deepEqual(json.coordinates[0], [[20, 10], [40, 20], [40, 30], [20, 30], [20, 10]]);

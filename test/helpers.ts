@@ -40,7 +40,7 @@ export function assertPosition(actual: Coordinate, lat: number, lng: number, tol
 
 /**
  * Asserts that a function throws an error whose `name` is `name`
- * (the error classes planned for phase 2 do not exist yet: compared by name).
+ * (compared by name: the error classes are not part of the library yet).
  */
 export function assertThrowsNamed(fn: () => unknown, name: string): void {
   assert.throws(fn, (error: unknown) => error instanceof Error && error.name === name);
@@ -74,7 +74,7 @@ export function positions(points: Array<Coordinate>): Array<[number, number]> {
 export const MAUNA_KEA = new Coordinate(19.820664, -155.468066);
 export const HALEAKALA = new Coordinate(20.709722, -156.253333);
 
-/** Nearly antipodal points: Vincenty's iteration does not converge (BUG-018, BUG-021). */
+/** Nearly antipodal points: Vincenty's iteration does not converge. */
 export const NEAR_ANTIPODAL: [Coordinate, Coordinate] = [new Coordinate(0, 0), new Coordinate(0.5, 179.7)];
 
 /** Documentation example for Line, Polyline and Polygon. */

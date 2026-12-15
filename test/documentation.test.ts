@@ -151,7 +151,7 @@ describe('Documentation examples', () => {
     assert.equal(polyline.format(new PolylineGeoJSON()), expected);
   });
 
-  it('format-and-output/polygon.md — GeoJSON (output to update with BUG-024)', () => {
+  it('format-and-output/polygon.md — GeoJSON', () => {
     const polygon = new Polygon();
     polygon.addPoint(new Coordinate(10, 20));
     polygon.addPoint(new Coordinate(20, 40));

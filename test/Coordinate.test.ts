@@ -56,7 +56,7 @@ describe('Coordinate', () => {
     assert.equal(coordinate.format(formatter), '52.5|13.5');
   });
 
-  it('BUG-030: rejects an out-of-range latitude or longitude', {todo: 'BUG-030 (À trier)'}, () => {
+  it('rejects an out-of-range latitude or longitude', {todo: 'known bug'}, () => {
     assert.throws(() => new Coordinate(90.1, 0), RangeError);
     assert.throws(() => new Coordinate(-90.1, 0), RangeError);
     assert.throws(() => new Coordinate(0, 180.1), RangeError);

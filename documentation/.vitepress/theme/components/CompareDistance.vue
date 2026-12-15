@@ -81,7 +81,7 @@ const results = computed<DistanceResult[]>(() => {
   });
 });
 
-/** Vincenty returns 0 when it does not converge (BUG-018): detect it for distinct points. */
+/** Vincenty returns 0 when it does not converge: detect it for distinct points. */
 function hasConverged(result: DistanceResult): boolean {
   return !(result.vincenty === 0 && result.haversine > 0);
 }
