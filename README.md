@@ -229,7 +229,7 @@ import {Coordinate, CoordinateGeoJSON} from "tsgeo";
 
 let coordinate = new Coordinate(18.911306, -155.678268); // South Point, HI, USA
 
-console.log(coordinate.format(new CoordinateGeoJSON())); // { "type" : "point" , "coordinates" : [ -155.678268, 18.911306 ] }
+console.log(coordinate.format(new CoordinateGeoJSON())); // {"type":"Point","coordinates":[-155.678268,18.911306]}
 ```
 
 ## Credits
