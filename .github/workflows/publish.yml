@@ -1,0 +1,55 @@
+# Publishes the package to npm when a version tag (v2.0.1…) is pushed.
+#
+# Authentication: npm Trusted Publishing (OIDC), no token stored. npm adds
+# the provenance statement automatically.
+#
+# One-time setup:
+# - npmjs.com → tsgeo → Settings → Trusted Publisher → GitHub Actions:
+#   user "clemdesign", repository "typescript-tsgeo",
+#   workflow "publish.yml", environment "npm".
+# - GitHub → Settings → Environments: create "npm", restricted to v* tags.
+#
+# Release: npm version patch && git push --follow-tags
+
+name: Publish
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+# One publication at a time, never cancelled midway.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # OIDC: Trusted Publishing and provenance
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+
+      - name: Check that the tag matches package.json
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $VERSION"
+            exit 1
+          fi
+
+      - run: npm ci
+
+      # prepublishOnly runs: audit (runtime deps), typecheck, tests (with
+      # build), publint and attw.
+      - run: npm publish

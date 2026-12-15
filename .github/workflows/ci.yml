@@ -32,6 +32,11 @@ jobs:
 
       - run: npm ci
 
+      # Runtime dependencies only: the published package must have no known
+      # vulnerability. Dev-only advisories (VitePress, see docs/known-bugs.md
+      # BUG-036) do not reach the package.
+      - run: npm audit --omit=dev
+
       - run: npm run typecheck
 
       - run: npm run test:coverage

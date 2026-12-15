@@ -55,7 +55,7 @@
     "test": "npm run build && node --test --test-reporter=./test/reporter.mjs \"test/**/*.test.ts\"",
     "test:coverage": "npm run build && node --test --test-reporter=./test/reporter.mjs --experimental-test-coverage --test-coverage-include=\"dist/esm/**\" --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=90 \"test/**/*.test.ts\"",
     "check:package": "publint --strict && attw --pack .",
-    "prepublishOnly": "npm run build && npm run check:package --dry-run=false",
+    "prepublishOnly": "npm audit --omit=dev && npm run typecheck && npm test && npm run check:package --dry-run=false",
     "docs:dev": "vitepress dev documentation",
     "docs:build": "vitepress build documentation",
     "docs:preview": "vitepress preview documentation",
