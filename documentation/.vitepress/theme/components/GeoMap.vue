@@ -4,10 +4,11 @@
  *
  * Leaflet needs `window`: it is imported in onMounted only, so that the
  * page can still be rendered at build time (server-side rendering).
- * Markers are updated in place (a marker being dragged is never moved
- * back by a re-render); lines and polygons are redrawn on each change.
+ * Markers are updated in place: a marker being dragged is never moved or
+ * given a new icon by a re-render (replacing the icon element under the
+ * pointer would stop the drag); lines and polygons are redrawn on each change.
  */
-import {onBeforeUnmount, onMounted, ref, watch} from 'vue';
+import {nextTick, onBeforeUnmount, onMounted, ref, watch} from 'vue';
 import type * as Leaflet from 'leaflet';
 import type {LatLng, MapMarker, MapShape} from '../demo/types';
 import {roundPosition} from '../demo/units';
@@ -41,7 +42,13 @@ let map: Leaflet.Map | null = null;
 let shapeLayer: Leaflet.LayerGroup | null = null;
 let resizeObserver: ResizeObserver | null = null;
 const leafletMarkers = new Map<string, Leaflet.Marker>();
+/** Appearance of the icon of each marker, to replace an icon only when it changes. */
+const iconKeys = new Map<string, string>();
 const dragging = new Set<string>();
+
+function iconKey(marker: MapMarker): string {
+  return [marker.color, marker.label ?? '', marker.small ? 1 : 0, marker.draggable ? 1 : 0].join('|');
+}
 
 /** Points of a great circle between two positions (spherical interpolation). */
 function greatCircle(from: LatLng, to: LatLng, steps = 64): LatLng[] {
@@ -115,6 +122,8 @@ function drawMarkers(): void {
     if (!ids.has(id)) {
       leafletMarker.remove();
       leafletMarkers.delete(id);
+      iconKeys.delete(id);
+      dragging.delete(id);
     }
   }
   for (const marker of props.markers) {
@@ -135,16 +144,22 @@ function drawMarkers(): void {
       leafletMarker.on('dragend', event => {
         dragging.delete(id);
         emit('marker-move', id, roundPosition((event.target as Leaflet.Marker).getLatLng()));
+        // Apply what was skipped during the drag (e.g. a new color), even if the position did not change.
+        void nextTick(drawMarkers);
       });
       leafletMarker.addTo(map);
       leafletMarkers.set(marker.id, leafletMarker);
-    } else {
-      leafletMarker.setIcon(markerIcon(marker));
-      if (!dragging.has(marker.id)) {
-        const current = leafletMarker.getLatLng();
-        if (current.lat !== marker.lat || current.lng !== marker.lng) {
-          leafletMarker.setLatLng([marker.lat, marker.lng]);
-        }
+      iconKeys.set(marker.id, iconKey(marker));
+    } else if (!dragging.has(marker.id)) {
+      // The icon and the position of a dragged marker are updated after the drop (next re-render).
+      const key = iconKey(marker);
+      if (iconKeys.get(marker.id) !== key) {
+        leafletMarker.setIcon(markerIcon(marker));
+        iconKeys.set(marker.id, key);
+      }
+      const current = leafletMarker.getLatLng();
+      if (current.lat !== marker.lat || current.lng !== marker.lng) {
+        leafletMarker.setLatLng([marker.lat, marker.lng]);
       }
     }
   }
@@ -212,6 +227,8 @@ onBeforeUnmount(() => {
   map?.remove();
   map = null;
   leafletMarkers.clear();
+  iconKeys.clear();
+  dragging.clear();
 });
 
 watch(() => props.markers, drawMarkers, {deep: true});
