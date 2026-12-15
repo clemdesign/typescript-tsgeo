@@ -121,10 +121,11 @@ const ellipsoidRows = computed<ResultRow[]>(() => {
   }));
 });
 
+// A marker is only drawn for a valid position: Leaflet throws for NaN (empty input).
 const markers = computed<MapMarker[]>(() => [
   {id: 'a', ...pointA.value, color: COLORS.pointA, label: 'A', title: 'Point A (drag me)', draggable: true},
   {id: 'b', ...pointB.value, color: COLORS.pointB, label: 'B', title: 'Point B (drag me)', draggable: true},
-]);
+].filter(isValidPosition));
 
 const shapes = computed<MapShape[]>(() => valid.value
   ? [{id: 'great-circle', kind: 'line', points: [pointA.value, pointB.value], color: COLORS.spherical, geodesic: true}]

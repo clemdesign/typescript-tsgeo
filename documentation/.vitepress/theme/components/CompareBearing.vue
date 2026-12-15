@@ -166,11 +166,13 @@ const directRows = computed<ResultRow[]>(() => {
 // --- Map ----------------------------------------------------------------------
 
 const markers = computed<MapMarker[]>(() => {
-  const list: MapMarker[] = [
-    {id: 'a', ...pointA.value, color: COLORS.pointA, label: 'A', title: 'Start point A (drag me)', draggable: true},
-  ];
+  // A marker is only drawn for a valid position: Leaflet throws for NaN (empty input).
+  const list: MapMarker[] = [];
+  if (validA.value) {
+    list.push({id: 'a', ...pointA.value, color: COLORS.pointA, label: 'A', title: 'Start point A (drag me)', draggable: true});
+  }
   if (mode.value === 'inverse') {
-    list.push({id: 'b', ...pointB.value, color: COLORS.pointB, label: 'B', title: 'Point B (drag me)', draggable: true});
+    if (validB.value) list.push({id: 'b', ...pointB.value, color: COLORS.pointB, label: 'B', title: 'Point B (drag me)', draggable: true});
   } else if (direct.value) {
     list.push({id: 'spherical', ...direct.value.sphericalPosition, color: COLORS.spherical, label: 'S', title: 'Spherical destination'});
     if (direct.value.ellipsoidalPosition) {
