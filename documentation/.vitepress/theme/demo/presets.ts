@@ -22,6 +22,12 @@ export const DISTANCE_PRESETS: PointPairPreset[] = [
     to: {lat: 20.709722, lng: -156.253333},
   },
   {
+    id: 'line-length',
+    label: 'Line length example (documentation)',
+    from: {lat: 52.5, lng: 13.5},
+    to: {lat: 52.6, lng: 13.4},
+  },
+  {
     id: 'short',
     label: 'Eiffel Tower → Louvre (short distance)',
     from: {lat: 48.858370, lng: 2.294481},

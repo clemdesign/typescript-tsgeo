@@ -63,3 +63,9 @@ console.log('Polyline length: ' +
 
 This snippet display the following data:
 > Polyline length: 401.88257600000003 kilometers
+
+## Try it
+
+The polyline of this example: lengths of each segment and of the whole polyline, with Haversine and Vincenty. Click on the map to add points, drag them to move them.
+
+<CompareGeometry compact mode="polyline" />

@@ -7,6 +7,7 @@
  */
 import {computed, ref} from 'vue';
 import {BearingEllipsoidal, BearingSpherical, Coordinate, Haversine, Vincenty} from 'tsgeo';
+import DemoLink from './DemoLink.vue';
 import GeoMap from './GeoMap.vue';
 import PositionInput from './PositionInput.vue';
 import ResultTable from './ResultTable.vue';
@@ -295,5 +296,6 @@ function onMapClick(position: LatLng): void {
       <code>calculateFinalBearing()</code> always fails, and <code>calculateBearing()</code> fails for bearings
       between 180° and 360° (westwards). Use <code>BearingEllipsoidal</code> meanwhile.
     </div>
+    <DemoLink v-if="compact" to="bearing"/>
   </div>
 </template>

@@ -5,6 +5,7 @@
  */
 import {computed, ref} from 'vue';
 import {Coordinate, Polyline, SimplifyBearing, SimplifyDouglasPeucker, Vincenty} from 'tsgeo';
+import DemoLink from './DemoLink.vue';
 import GeoMap from './GeoMap.vue';
 import ResultTable from './ResultTable.vue';
 import {COLORS, SIMPLIFY_DOC_TRACK, sampleTrack} from '../demo/presets';
@@ -144,5 +145,6 @@ function onMapClick(position: LatLng): void {
     </p>
 
     <ResultTable :headers="['Original', 'Douglas-Peucker', 'Bearing']" :rows="rows" caption="Simplification result"/>
+    <DemoLink v-if="compact" to="simplify"/>
   </div>
 </template>

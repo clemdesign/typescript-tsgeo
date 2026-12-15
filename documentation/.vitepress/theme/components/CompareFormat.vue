@@ -7,6 +7,7 @@ import {computed, ref} from 'vue';
 import {
   Coordinate, CoordinateGeoJSON, DecimalDegrees, DecimalMinutes, DMS, Polygon, PolygonGeoJSON, Polyline, PolylineGeoJSON,
 } from 'tsgeo';
+import DemoLink from './DemoLink.vue';
 import GeoMap from './GeoMap.vue';
 import PositionInput from './PositionInput.vue';
 import {COLORS, SAMPLE_GEOMETRY} from '../demo/presets';
@@ -177,5 +178,6 @@ function onMove(_id: string, value: LatLng): void {
         </section>
       </div>
     </template>
+    <DemoLink v-if="compact" to="formatting"/>
   </div>
 </template>

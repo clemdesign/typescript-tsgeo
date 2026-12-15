@@ -6,6 +6,7 @@
  */
 import {computed, ref} from 'vue';
 import {Bounds, Coordinate, Haversine, Polygon, PolygonGeoJSON, Polyline, PolylineGeoJSON, Vincenty} from 'tsgeo';
+import DemoLink from './DemoLink.vue';
 import GeoMap from './GeoMap.vue';
 import ResultTable from './ResultTable.vue';
 import {COLORS, SAMPLE_GEOMETRY, SAMPLE_INSIDE_POINT} from '../demo/presets';
@@ -224,5 +225,6 @@ function reset(): void {
         <output class="demo-output">{{ geoJson }}</output>
       </details>
     </template>
+    <DemoLink v-if="compact" to="geometry"/>
   </div>
 </template>

@@ -478,3 +478,12 @@
 .geo-map-pin.draggable {
   cursor: grab;
 }
+
+/* --- Compact demos embedded in documentation pages ----------------------- */
+
+.vp-doc .demo-more {
+  margin: 12px 0 0;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 500;
+}

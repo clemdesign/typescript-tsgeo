@@ -65,3 +65,9 @@ console.log('Polygon Area = ' + (polygon.getArea() / 1000000) + ' km²,\n' +
 This snippet display the following data:
 > Polygon Area = 17773.260742317438 km²,  
 > Perimeter = 742.16571 km
+
+## Try it
+
+The polygon of this example: segment lengths, perimeter, area, and whether the point P is inside the polygon. Click on the map to add points, drag them to move them.
+
+<CompareGeometry compact mode="polygon" />

@@ -72,3 +72,9 @@ let coordinate = new Coordinate(18.911306, -155.678268);
 
 console.log(coordinate.format(new CoordinateGeoJSON()))         // Display "{"type":"Point","coordinates":[-155.678268,18.911306]}"
 ```
+
+## Try it
+
+Choose a coordinate and the options of each formatter.
+
+<CompareFormat compact />

@@ -5,6 +5,7 @@
  */
 import {computed, ref, watch} from 'vue';
 import {Coordinate, Ellipsoid, Haversine, Vincenty} from 'tsgeo';
+import DemoLink from './DemoLink.vue';
 import GeoMap from './GeoMap.vue';
 import PositionInput from './PositionInput.vue';
 import ResultTable from './ResultTable.vue';
@@ -17,7 +18,11 @@ const props = withDefaults(defineProps<{
   compact?: boolean;
   /** Id of the preset shown first (see DISTANCE_PRESETS). */
   preset?: string;
-}>(), {compact: false, preset: 'hawaii'});
+  /** Show the choice of ellipsoids even in the compact version. */
+  ellipsoids?: boolean;
+}>(), {compact: false, preset: 'hawaii', ellipsoids: false});
+
+const showEllipsoids = !props.compact || props.ellipsoids;
 
 const initial = DISTANCE_PRESETS.find(preset => preset.id === props.preset) ?? DISTANCE_PRESETS[0];
 
@@ -27,8 +32,8 @@ const pointB = ref<LatLng>({...initial.to});
 const fitKey = ref(0);
 
 const useWgs84 = ref(true);
-const useGrs80 = ref(!props.compact);
-const useCustom = ref(!props.compact);
+const useGrs80 = ref(showEllipsoids);
+const useCustom = ref(showEllipsoids);
 const customId = ref(CUSTOM_ELLIPSOIDS[0].id);
 
 watch(presetId, id => {
@@ -145,7 +150,7 @@ function onMapClick(position: LatLng): void {
         <PositionInput v-model="pointA" label="Point A" :color="COLORS.pointA" @update:model-value="onManualMove"/>
         <PositionInput v-model="pointB" label="Point B" :color="COLORS.pointB" @update:model-value="onManualMove"/>
       </div>
-      <fieldset v-if="!compact" class="demo-options">
+      <fieldset v-if="showEllipsoids" class="demo-options">
         <legend>Ellipsoids</legend>
         <label><input v-model="useWgs84" type="checkbox"> WGS-84 (default)</label>
         <label><input v-model="useGrs80" type="checkbox"> GRS-80</label>
@@ -171,8 +176,9 @@ function onMapClick(position: LatLng): void {
         <strong>Vincenty did not converge.</strong> For nearly antipodal points, the iteration of Vincenty's formula
         does not converge; TsGeo currently returns <code>0</code> in that case, without error. Use Haversine for such points.
       </div>
-      <ResultTable v-if="!compact && ellipsoidRows.length > 0" :headers="['Haversine', 'Vincenty']" :rows="ellipsoidRows"
+      <ResultTable v-if="showEllipsoids && ellipsoidRows.length > 0" :headers="['Haversine', 'Vincenty']" :rows="ellipsoidRows"
                    caption="Effect of the ellipsoid"/>
     </template>
+    <DemoLink v-if="compact" to="distance"/>
   </div>
 </template>

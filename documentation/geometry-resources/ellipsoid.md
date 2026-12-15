@@ -24,6 +24,12 @@ A default configuration is defined in `Ellipsoid` class:
 
 These configurations can be used to create a default `Ellipsoid` using `createDefault()`.
 
+## Try it
+
+The distance between Paris and New York with Vincenty, on several ellipsoids. WGS-84 and GRS-80 give the same result to the millimeter; an older ellipsoid moves it by more than 100 m.
+
+<CompareDistance compact ellipsoids preset="paris-new-york" />
+
 ## Public Methods
 
 > `constructor (name: string, a: number, f:number)`

@@ -18,3 +18,9 @@ let line = new Line(
 
 console.log(line.getLength(new Vincenty())); // returns 13032.296
 ```
+
+## Try it
+
+The same line, measured with Haversine and Vincenty. Drag the points or click on the map to change the line.
+
+<CompareDistance compact preset="line-length" />

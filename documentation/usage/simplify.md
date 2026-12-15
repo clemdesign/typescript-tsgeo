@@ -56,6 +56,12 @@ This snippet display the following data:
 > 52.7, 13.52  
 > 52.9, 13.7
 
+## Try it
+
+Both processors on the track of the Bearing example. Move the sliders, or choose the GPS-like track to see them on a real-looking track.
+
+<CompareSimplify compact source="doc" />
+
 ## Public Methods
 
 > `constructor(tolerance: number)` (`SimplifyDouglasPeucker`)
