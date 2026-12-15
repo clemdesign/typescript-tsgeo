@@ -6,10 +6,10 @@
  * @link
   */
 
-import {GeometryInterface} from "./GeometryInterface";
-import {Ellipsoid} from "./Ellipsoid";
-import {DistanceInterface} from "./Distance/DistanceInterface";
-import {FormatterInterface} from "./Formatter/Coordinate/FormatterInterface";
+import {GeometryInterface} from "./GeometryInterface.js";
+import {Ellipsoid} from "./Ellipsoid.js";
+import {DistanceInterface} from "./Distance/DistanceInterface.js";
+import {FormatterInterface} from "./Formatter/Coordinate/FormatterInterface.js";
 
 export class Coordinate implements GeometryInterface {
 

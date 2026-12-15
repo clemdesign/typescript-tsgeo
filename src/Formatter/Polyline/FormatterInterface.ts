@@ -6,7 +6,7 @@
  * @link
   */
 
-import {Polyline} from "../../Polyline";
+import {Polyline} from "../../Polyline.js";
 
 export interface  FormatterInterface
 {

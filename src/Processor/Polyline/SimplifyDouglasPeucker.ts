@@ -14,13 +14,13 @@
  * @link
  */
 
-import {Coordinate} from "../../Coordinate";
-import {GeometryInterface} from "../../GeometryInterface";
-import {Line} from "../../Line";
-import {Polygon} from "../../Polygon";
-import {Polyline} from "../../Polyline";
-import {PerpendicularDistance} from "../../Utility/PerpendicularDistance";
-import {SimplifyInterface} from "./SimplifyInterface";
+import {Coordinate} from "../../Coordinate.js";
+import {GeometryInterface} from "../../GeometryInterface.js";
+import {Line} from "../../Line.js";
+import {Polygon} from "../../Polygon.js";
+import {Polyline} from "../../Polyline.js";
+import {PerpendicularDistance} from "../../Utility/PerpendicularDistance.js";
+import {SimplifyInterface} from "./SimplifyInterface.js";
 
 export class SimplifyDouglasPeucker implements SimplifyInterface {
 

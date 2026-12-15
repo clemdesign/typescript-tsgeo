@@ -13,6 +13,7 @@ This project is an adaptation of [phpgeo](https://github.com/mjaschen/phpgeo) of
 
 - [Documentation](#documentation)
 - [Installation](#installation)
+- [Migrating from 1.x](#migrating-from-1x)
 - [Features](#features)
 - [Examples/Usage](#examplesusage)
   - [Distance between two coordinates \(Vincenty's Formula\)](#distance-between-two-coordinates-vincentys-formula)
@@ -33,19 +34,46 @@ The complete documentation of **TsGeo** is available in the [`documentation/`](h
 
 ## Installation
 
-Installing the **TsGeo** library plugin can be done in one of two ways. NPM installation method enables you to quickly and easily install the library with a simple terminal command, while the manual method enables you to do so via a zip file.
+TsGeo requires [Node.js](https://nodejs.org/) 22 or later. It is shipped both as ES modules and as CommonJS, with TypeScript declarations.
 
 ### NPM Installation (Preferred)
 
-The simplest way to install this library is via the package manager (NPM) through your system's Terminal (also called the command line). From the root of your project install type:
+From the root of your project, type:
 
     npm install tsgeo
 
-This will install the TsGeo library into your `/node_modules/tsgeo` directory within your project.
+Then import what you need from the package root:
+
+```typescript
+import {Coordinate, Vincenty} from "tsgeo";
+```
+
+CommonJS projects can use `const {Coordinate, Vincenty} = require("tsgeo");`.
 
 ### Manual Installation
 
-To install this library, just download the zip version of this repository and unzip the content of `/src` sub-directory in your application project. 
+Download the zip version of this repository and copy the content of the `/src` sub-directory into your application project, or build the compiled JavaScript version yourself:
+
+    npm ci
+    npm run build
+
+The compiled files are then in `/dist` (`/dist/esm` and `/dist/cjs`).
+
+## Migrating from 1.x
+
+Version 2.0.0 exposes the whole library from the package root: deep imports such as `tsgeo/Coordinate` no longer work.
+
+```typescript
+// 1.x
+import {Coordinate} from "tsgeo/Coordinate";
+import {Vincenty}   from "tsgeo/Distance/Vincenty";
+import {GeoJSON}    from "tsgeo/Formatter/Polyline/GeoJSON";
+
+// 2.0
+import {Coordinate, Vincenty, PolylineGeoJSON} from "tsgeo";
+```
+
+The GeoJSON formatters and formatter interfaces are prefixed with their geometry (`CoordinateGeoJSON`, `PolylineGeoJSON`, `PolygonGeoJSON`, `CoordinateFormatterInterface`…), and the ellipsoidal bearing calculator is now named `BearingEllipsoidal`. See the [CHANGELOG](CHANGELOG.md) for the complete list.
 
 ## Features
 
@@ -74,8 +102,7 @@ Use the calculator object directly:
 
 ```typescript
 
-import {Coordinate} from "tsgeo/Coordinate";
-import {Vincenty}   from "tsgeo/Distance/Vincenty";
+import {Coordinate, Vincenty} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -90,8 +117,7 @@ console.log(calculator.getDistance(coordinate1, coordinate2)); // returns 128130
 or call the `getDistance()` method of a Coordinate object by injecting a calculator object:
 
 ```typescript
-import {Coordinate} from "tsgeo/Coordinate";
-import {Vincenty}   from "tsgeo/Distance/Vincenty";
+import {Coordinate, Vincenty} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -106,9 +132,7 @@ console.log(coordinate1.getDistance(coordinate2, new Vincenty())); // returns 12
 Polylines can be simplified to save storage space or bandwidth. Simplification is done with the [Ramer–Douglas–Peucker algorithm](https://en.wikipedia.org/wiki/Ramer–Douglas–Peucker_algorithm) (AKA Douglas-Peucker algorithm).
 
 ```typescript
-import {Coordinate} from "tsgeo/Coordinate";
-import {Polyline}   from "tsgeo/Polyline";
-import {SimplifyDouglasPeucker} from "tsgeo/Processor/Polyline/SimplifyDouglasPeucker";
+import {Coordinate, Polyline, SimplifyDouglasPeucker} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -139,8 +163,7 @@ A polygon consists of at least three points. Points are instances of the `Coordi
 
 ```typescript
 
-import {Coordinate} from "tsgeo/Coordinate";
-import {Polygon}   from "tsgeo/Polygon";
+import {Coordinate, Polygon} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -166,8 +189,7 @@ You can format a coordinate in different styles.
 
 ```typescript
 
-import {Coordinate}     from "tsgeo/Coordinate";
-import {DecimalDegrees} from "tsgeo/Formatter/Coordinate/DecimalDegrees";
+import {Coordinate, DecimalDegrees} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -180,8 +202,7 @@ console.log(coordinate.format(new DecimalDegrees()));
 
 ```typescript
 
-import {Coordinate} from "tsgeo/Coordinate";
-import {DMS}        from "tsgeo/Formatter/Coordinate/DMS";
+import {Coordinate, DMS} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -202,14 +223,13 @@ console.log(coordinate.format(formatter)); // 18° 54' 41" N, 155° 40' 42" W
 
 ```typescript
 
-import {Coordinate} from "tsgeo/Coordinate";
-import {GeoJSON}    from "tsgeo/Formatter/Coordinate/GeoJSON";
+import {Coordinate, CoordinateGeoJSON} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
 let coordinate = new Coordinate(18.911306, -155.678268); // South Point, HI, USA
 
-console.log(coordinate.format(new GeoJSON())); // { "type" : "point" , "coordinates" : [ -155.678268, 18.911306 ] }
+console.log(coordinate.format(new CoordinateGeoJSON())); // { "type" : "point" , "coordinates" : [ -155.678268, 18.911306 ] }
 ```
 
 ## Credits

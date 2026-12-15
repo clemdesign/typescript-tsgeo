@@ -6,8 +6,8 @@
  * @link
   */
 
-import {Polygon} from "../../Polygon";
-import {FormatterInterface} from "./FormatterInterface";
+import {Polygon} from "../../Polygon.js";
+import {FormatterInterface} from "./FormatterInterface.js";
 
 export class GeoJSON implements FormatterInterface {
 

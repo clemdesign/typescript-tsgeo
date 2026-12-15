@@ -9,8 +9,7 @@
 There is an sample of code integration using **Vincenty’s Formula**:
 
 ```typescript
-import {Coordinate} from "tsgeo/Coordinate";
-import {Vincenty}   from "tsgeo/Distance/Vincenty";
+import {Coordinate, Vincenty} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -23,8 +22,7 @@ console.log(coordinate1.getDistance(coordinate2, new Vincenty())); // returns 12
 There is an sample of code integration using **Haversine Formula**:
 
 ```typescript
-import {Coordinate} from "tsgeo/Coordinate";
-import {Haversine}   from "tsgeo/Distance/Haversine";
+import {Coordinate, Haversine} from "tsgeo";
 
 /* Add the following in a method of TS class */
 

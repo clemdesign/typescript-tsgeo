@@ -6,8 +6,8 @@
  * @link
   */
 
-import {Coordinate} from "../../Coordinate";
-import {FormatterInterface} from "./FormatterInterface";
+import {Coordinate} from "../../Coordinate.js";
+import {FormatterInterface} from "./FormatterInterface.js";
 
 export class GeoJSON implements FormatterInterface {
 

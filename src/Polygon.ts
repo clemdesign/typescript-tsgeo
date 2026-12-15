@@ -6,12 +6,12 @@
  * @link
   */
 
-import {GeometryInterface} from "./GeometryInterface";
-import {DistanceInterface} from "./Distance/DistanceInterface";
-import {FormatterInterface} from "./Formatter/Polygon/FormatterInterface";
-import {Coordinate} from "./Coordinate";
-import {Line} from "./Line";
-import {MathMore} from "./Functions/MathMore";
+import {GeometryInterface} from "./GeometryInterface.js";
+import {DistanceInterface} from "./Distance/DistanceInterface.js";
+import {FormatterInterface} from "./Formatter/Polygon/FormatterInterface.js";
+import {Coordinate} from "./Coordinate.js";
+import {Line} from "./Line.js";
+import {MathMore} from "./Functions/MathMore.js";
 
 export class Polygon implements GeometryInterface {
 

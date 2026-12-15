@@ -7,13 +7,13 @@
  * @link
   */
 
-import {Coordinate} from "../Coordinate";
-import {MathMore} from "../Functions/MathMore";
-import {BearingInterface} from "./BearingInterface";
-import {DirectVincentyBearing} from "./DirectVincentyBearing";
-import {InverseVincentyBearing} from "./InverseVincentyBearing";
+import {Coordinate} from "../Coordinate.js";
+import {MathMore} from "../Functions/MathMore.js";
+import {BearingInterface} from "./BearingInterface.js";
+import {DirectVincentyBearing} from "./DirectVincentyBearing.js";
+import {InverseVincentyBearing} from "./InverseVincentyBearing.js";
 
-export class BearingSpherical implements BearingInterface {
+export class BearingEllipsoidal implements BearingInterface {
   /**
    * Earth radius in meters.
    */

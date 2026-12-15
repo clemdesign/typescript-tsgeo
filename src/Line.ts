@@ -5,9 +5,9 @@
  * @license   https://opensource.org/licenses/MIT
  * @link
   */
-import {GeometryInterface} from "./GeometryInterface";
-import {Coordinate} from "./Coordinate";
-import {DistanceInterface} from "./Distance/DistanceInterface";
+import {GeometryInterface} from "./GeometryInterface.js";
+import {Coordinate} from "./Coordinate.js";
+import {DistanceInterface} from "./Distance/DistanceInterface.js";
 
 
 export class Line implements GeometryInterface {

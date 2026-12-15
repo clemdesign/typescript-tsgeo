@@ -6,9 +6,9 @@
  * @link
   */
 
-import {Coordinate} from "../../Coordinate";
-import {FormatterInterface} from "./FormatterInterface";
-import {MathMore} from "../../Functions/MathMore";
+import {Coordinate} from "../../Coordinate.js";
+import {FormatterInterface} from "./FormatterInterface.js";
+import {MathMore} from "../../Functions/MathMore.js";
 
 export class DecimalDegrees implements FormatterInterface {
   /**

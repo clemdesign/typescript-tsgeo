@@ -9,9 +9,9 @@
  * @link
  */
 
-import {Coordinate} from "../Coordinate";
-import {Line} from "../Line";
-import {MathMore} from "../Functions/MathMore";
+import {Coordinate} from "../Coordinate.js";
+import {Line} from "../Line.js";
+import {MathMore} from "../Functions/MathMore.js";
 
 export class PerpendicularDistance {
 

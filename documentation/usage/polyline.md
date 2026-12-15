@@ -9,9 +9,7 @@ The Vincenty's formula is used.
 To create a polyline:
 
 ```typescript
-import {Coordinate} from "tsgeo/Coordinate";
-import {Polyline}   from "tsgeo/Polyline";
-import {Vincenty}   from "tsgeo/Distance/Vincenty";
+import {Coordinate, Polyline, Vincenty} from "tsgeo";
 
 /* Add the following in a method of TS class */
 

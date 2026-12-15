@@ -11,8 +11,7 @@
 ### Decimal Degrees
 
 ```typescript
-import {Coordinate}       from "tsgeo/Coordinate";
-import {DecimalDegrees}   from "tsgeo/Formatter/Coordinate/DecimalDegrees";
+import {Coordinate, DecimalDegrees} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -25,8 +24,7 @@ console.log(coordinate.format(new DecimalDegrees(', ', 3)))  // Display "19.821,
 ### Decimal Minutes
 
 ```typescript
-import {Coordinate}       from "tsgeo/Coordinate";
-import {DecimalMinutes}   from "tsgeo/Formatter/Coordinate/DecimalMinutes";
+import {Coordinate, DecimalMinutes} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -46,8 +44,7 @@ console.log(coordinate.format(formatter))         // Display "43° 37.386' N, 07
 ### DMS
 
 ```typescript
-import {Coordinate}  from "tsgeo/Coordinate";
-import {DMS}         from "tsgeo/Formatter/Coordinate/DMS";
+import {Coordinate, DMS} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -67,14 +64,13 @@ console.log(coordinate.format(formatter))         // Display "18° 54' 41" N, 15
 ### GeoJSON
 
 ```typescript
-import {Coordinate}    from "tsgeo/Coordinate";
-import {GeoJSON}       from "tsgeo/Formatter/Coordinate/GeoJSON";
+import {Coordinate, CoordinateGeoJSON} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
 let coordinate = new Coordinate(18.911306, -155.678268);
 
-console.log(coordinate.format(new GeoJSON()))         // Display "{"type":"Point","coordinates":[-155.678268,18.911306]}"
+console.log(coordinate.format(new CoordinateGeoJSON()))         // Display "{"type":"Point","coordinates":[-155.678268,18.911306]}"
 ```
 
 ---

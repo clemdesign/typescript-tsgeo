@@ -9,9 +9,7 @@ There are 2 ways to format output:
 ### Using FormatterInterface
 
 ```typescript
-import {Coordinate} from "tsgeo/Coordinate";
-import {Polygon}   from "tsgeo/Polygon";
-import {GeoJSON}   from "tsgeo/Formatter/Polygon/GeoJSON";
+import {Coordinate, Polygon, PolygonGeoJSON} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -22,7 +20,7 @@ polygon.addPoint(new Coordinate(20, 40));
 polygon.addPoint(new Coordinate(30, 40));
 polygon.addPoint(new Coordinate(30, 20));
 
-let formatter = new GeoJSON();
+let formatter = new PolygonGeoJSON();
 
 console.log(formatter.format(polygon)); 
 ```
@@ -33,9 +31,7 @@ This snippet display the following data:
 ### Using Polygon class
 
 ```typescript
-import {Coordinate} from "tsgeo/Coordinate";
-import {Polygon}   from "tsgeo/Polygon";
-import {GeoJSON}   from "tsgeo/Formatter/Polygon/GeoJSON";
+import {Coordinate, Polygon, PolygonGeoJSON} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -46,7 +42,7 @@ polygon.addPoint(new Coordinate(20, 40));
 polygon.addPoint(new Coordinate(30, 40));
 polygon.addPoint(new Coordinate(30, 20));
 
-console.log(polygon.format(new GeoJSON())); 
+console.log(polygon.format(new PolygonGeoJSON())); 
 ```
 
 This snippet display the following data:

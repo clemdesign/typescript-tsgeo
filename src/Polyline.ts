@@ -6,11 +6,11 @@
  * @link
   */
 
-import {GeometryInterface} from "./GeometryInterface";
-import {DistanceInterface} from "./Distance/DistanceInterface";
-import {FormatterInterface} from "./Formatter/Polyline/FormatterInterface";
-import {Coordinate} from "./Coordinate";
-import {Line} from "./Line";
+import {GeometryInterface} from "./GeometryInterface.js";
+import {DistanceInterface} from "./Distance/DistanceInterface.js";
+import {FormatterInterface} from "./Formatter/Polyline/FormatterInterface.js";
+import {Coordinate} from "./Coordinate.js";
+import {Line} from "./Line.js";
 
 export class Polyline implements GeometryInterface {
 

@@ -9,9 +9,7 @@ Both processors implement `SimplifyInterface` and never change the original geom
 `SimplifyDouglasPeucker` uses the [Ramer–Douglas–Peucker algorithm](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm) (AKA Douglas-Peucker algorithm). Points whose perpendicular distance to the simplified line is below the _tolerance_ (in meters) are removed.
 
 ```typescript
-import {Coordinate}             from "tsgeo/Coordinate";
-import {Polyline}               from "tsgeo/Polyline";
-import {SimplifyDouglasPeucker} from "tsgeo/Processor/Polyline/SimplifyDouglasPeucker";
+import {Coordinate, Polyline, SimplifyDouglasPeucker} from "tsgeo";
 
 /* Add the following in a method of TS class */
 
@@ -35,9 +33,7 @@ console.log(simplified.getNumberOfPoints()); // returns 2
 `SimplifyBearing` walks through the points and removes each point where the bearing (direction) changes by less than the _bearing angle_ (in degrees).
 
 ```typescript
-import {Coordinate}      from "tsgeo/Coordinate";
-import {Polyline}        from "tsgeo/Polyline";
-import {SimplifyBearing} from "tsgeo/Processor/Polyline/SimplifyBearing";
+import {Coordinate, Polyline, SimplifyBearing} from "tsgeo";
 
 /* Add the following in a method of TS class */
 

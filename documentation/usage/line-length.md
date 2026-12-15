@@ -7,9 +7,7 @@ There is an sample to compute a ellipsoid line length using **TsGeo**.
 The Vincenty's formula is used.
 
 ```typescript
-import {Coordinate} from "tsgeo/Coordinate";
-import {Line}       from "tsgeo/Line";
-import {Vincenty}   from "tsgeo/Distance/Vincenty";
+import {Coordinate, Line, Vincenty} from "tsgeo";
 
 /* Add the following in a method of TS class */
 

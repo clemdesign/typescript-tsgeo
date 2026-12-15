@@ -4,11 +4,19 @@ Installing the **TsGeo** library can be done in one of two ways. NPM installatio
 
 ## NPM Installation (Preferred)
 
-The simplest way to install this library is via the package manager (NPM) through your system's Terminal (also called the command line). From the root of your project install type:
+**TsGeo** requires [Node.js](https://nodejs.org/) 22 or later. The simplest way to install this library is via the package manager (NPM) through your system's Terminal (also called the command line). From the root of your project install type:
 
     npm install tsgeo
 
-This will install the TsGeo library **compiled javascript** version into your `/node_modules/tsgeo` of your project.
+This will install the TsGeo library **compiled javascript** version (ES modules and CommonJS, with TypeScript declarations) into your `/node_modules/tsgeo` of your project.
+
+Every class is exported from the package root:
+
+```typescript
+import {Coordinate, Vincenty} from "tsgeo";
+```
+
+CommonJS projects can use `const {Coordinate, Vincenty} = require("tsgeo");`.
 
 ## Manual Installation
 
@@ -16,7 +24,12 @@ To install this library, just download the zip version of the following [reposit
 
 You have possibilities to improve source directly in your project.
 
-If you want the **compiled javascript** version, unzip the content of `/dist` instead `/src`.
+If you want the **compiled javascript** version, build it from the unzipped repository:
+
+    npm ci
+    npm run build
+
+The compiled files are then in `/dist/esm` (ES modules) and `/dist/cjs` (CommonJS).
 
 ---
 

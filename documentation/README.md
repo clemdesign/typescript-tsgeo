@@ -2,7 +2,7 @@
 
 # TsGeo: A geographical Typescript library!
 
-_Version: 1.1.0_
+_Version: 2.0.0_
 
 **TsGeo** is a small TypeScript library which provides abstractions to geographical coordinates (including support for different ellipsoids), polylines ("GPS Tracks"), polygons, bounds, and more. **TsGeo** allows you to perform different calculations with these abstractions, as distances, track lengths, etc.
 

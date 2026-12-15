@@ -6,9 +6,9 @@
  * @link
   */
 
-import {Coordinate} from "../../Coordinate";
-import {FormatterInterface} from "./FormatterInterface";
-import {StringMore} from "../../Functions/StringMore";
+import {Coordinate} from "../../Coordinate.js";
+import {FormatterInterface} from "./FormatterInterface.js";
+import {StringMore} from "../../Functions/StringMore.js";
 
 export class DecimalMinutes implements FormatterInterface {
   static UNITS_UTF8 = 'UTF-8';

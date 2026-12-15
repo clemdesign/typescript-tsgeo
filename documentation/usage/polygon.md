@@ -9,9 +9,7 @@ The Vincenty's formula is used.
 To create a polygon:
 
 ```typescript
-import {Coordinate} from "tsgeo/Coordinate";
-import {Polygon}    from "tsgeo/Polygon";
-import {Vincenty}   from "tsgeo/Distance/Vincenty";
+import {Coordinate, Polygon, Vincenty} from "tsgeo";
 
 /* Add the following in a method of TS class */
 

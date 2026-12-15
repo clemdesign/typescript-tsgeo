@@ -7,9 +7,9 @@
  * @link
   */
 
-import {Coordinate} from "../Coordinate";
-import {MathMore} from "../Functions/MathMore";
-import {BearingInterface} from "./BearingInterface";
+import {Coordinate} from "../Coordinate.js";
+import {MathMore} from "../Functions/MathMore.js";
+import {BearingInterface} from "./BearingInterface.js";
 
 export class BearingSpherical implements BearingInterface {
   /**

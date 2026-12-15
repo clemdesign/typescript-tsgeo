@@ -9,12 +9,11 @@
  * @link
  */
 
-// The class exported by Bearing/BearingEllipsoidal is (wrongly) named BearingSpherical.
-import {BearingSpherical as BearingEllipsoidal} from "../../Bearing/BearingEllipsoidal";
-import {GeometryInterface} from "../../GeometryInterface";
-import {Polygon} from "../../Polygon";
-import {Polyline} from "../../Polyline";
-import {SimplifyInterface} from "./SimplifyInterface";
+import {BearingEllipsoidal} from "../../Bearing/BearingEllipsoidal.js";
+import {GeometryInterface} from "../../GeometryInterface.js";
+import {Polygon} from "../../Polygon.js";
+import {Polyline} from "../../Polyline.js";
+import {SimplifyInterface} from "./SimplifyInterface.js";
 
 export class SimplifyBearing implements SimplifyInterface {
 

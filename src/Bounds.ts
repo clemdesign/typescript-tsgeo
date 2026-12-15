@@ -5,7 +5,7 @@
  * @license   https://opensource.org/licenses/MIT
  * @link
   */
-import {Coordinate} from "./Coordinate";
+import {Coordinate} from "./Coordinate.js";
 
 
 export class Bounds {

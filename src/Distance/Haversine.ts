@@ -6,9 +6,9 @@
  * @link
   */
 
-import {DistanceInterface} from "./DistanceInterface";
-import {Coordinate} from "../Coordinate";
-import {MathMore} from "../Functions/MathMore";
+import {DistanceInterface} from "./DistanceInterface.js";
+import {Coordinate} from "../Coordinate.js";
+import {MathMore} from "../Functions/MathMore.js";
 
 export class Haversine implements DistanceInterface {
 

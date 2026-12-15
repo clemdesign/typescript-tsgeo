@@ -1,6 +1,6 @@
 {
   "name": "tsgeo",
-  "version": "1.2.2",
+  "version": "2.0.0",
   "description": "TsGeo provides abstractions to geographical coordinates (including support for different ellipsoids) and allows you to calculate geographical distances between coordinates with high precision.",
   "keywords": [
     "typescript",
@@ -23,20 +23,41 @@
   },
   "license": "MIT",
   "author": "clemdesign",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
   "files": [
     "dist",
     "CHANGELOG.md"
   ],
+  "sideEffects": false,
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
-    "build": "npm run clean && tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prepublishOnly": "npm run build"
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/write-cjs-package.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "check:package": "publint --strict && attw --pack .",
+    "prepublishOnly": "npm run build && npm run check:package --dry-run=false"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "publint": "^0.3.25",
     "typescript": "^7.0.2"
   }
 }

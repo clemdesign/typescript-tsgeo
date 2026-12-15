@@ -6,8 +6,8 @@
  * @link
   */
 
-import {Polyline} from "../../Polyline";
-import {FormatterInterface} from "./FormatterInterface";
+import {Polyline} from "../../Polyline.js";
+import {FormatterInterface} from "./FormatterInterface.js";
 
 export class GeoJSON implements FormatterInterface {
 
