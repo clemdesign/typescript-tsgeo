@@ -2,15 +2,16 @@
 
 _Version: 1.1.0_
 
-There is an sample to get a polygon length using **TsGeo**.
+There is an sample to get polygon segment lengths, area and perimeter using **TsGeo**.
 
 The Vincenty's formula is used.
 
-To create a polyline:
+To create a polygon:
 
 ```typescript
 import {Coordinate} from "tsgeo/Coordinate";
-import {Polygon}   from "tsgeo/Polygon";
+import {Polygon}    from "tsgeo/Polygon";
+import {Vincenty}   from "tsgeo/Distance/Vincenty";
 
 /* Add the following in a method of TS class */
 
@@ -34,8 +35,8 @@ for (const segment of polygon.getSegments()) {
 ```
 
 This snippet display the following data:
-> Segment 1 length: 275.154731 kilometers  
-> Segment 2 length: 143.797789 kilometers  
+> Segment 1 length: 232.26583300000001 kilometers  
+> Segment 2 length: 169.61674299999999 kilometers  
 > Segment 3 length: 340.283134 kilometers
 
 To get length of each segments, where points are reversed:
@@ -52,20 +53,20 @@ for (const segment of reversePolygon.getSegments()) {
 ```
 
 This snippet display the following data:
-> Segment 1 length: 143.797789 kilometers  
-> Segment 2 length: 275.154731 kilometers  
+> Segment 1 length: 169.61674299999999 kilometers  
+> Segment 2 length: 232.26583300000001 kilometers  
 > Segment 3 length: 340.283134 kilometers
 
 To get area and perimeter:
 
 ```typescript
-console.log(Polygon Area = ' + (polygon.getArea() / 1000000) + ' km², <br>' +
-            'Perimeter = ' + (polygon.getPerimeter(new Vincenty()) / 1000) + ' m);
+console.log('Polygon Area = ' + (polygon.getArea() / 1000000) + ' km²,\n' +
+            'Perimeter = ' + (polygon.getPerimeter(new Vincenty()) / 1000) + ' km');
 ```
 
 This snippet display the following data:
 > Polygon Area = 17773.260742317438 km²,  
-> Perimeter = 742.16571 m
+> Perimeter = 742.16571 km
 
 ---
 

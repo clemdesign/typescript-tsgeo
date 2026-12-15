@@ -1,4 +1,4 @@
-# Cordinate
+# Coordinate
 
 **TsGeo** allow to format `Coordinate` class into several outputs representation.
 
@@ -19,7 +19,7 @@ import {DecimalDegrees}   from "tsgeo/Formatter/Coordinate/DecimalDegrees";
 let coordinate = new Coordinate(19.820664, -155.468066);
 
 console.log(coordinate.format(new DecimalDegrees()))         // Display "19.82066 -155.46807"
-console.log(coordinate.format(new DecimalDegrees(', ', 3)))  // Display "19.821 -155.468"
+console.log(coordinate.format(new DecimalDegrees(', ', 3)))  // Display "19.821, -155.468"
 ```
 
 ### Decimal Minutes
@@ -58,7 +58,7 @@ console.log(coordinate.format(formatter))         // Display "18° 54′ 41″ -
 
 formatter.setSeparator(', ')
       .useCardinalLetters(true)
-      .setUnits(DecimalMinutes.UNITS_ASCII);
+      .setUnits(DMS.UNITS_ASCII);
 
 console.log(coordinate.format(formatter))         // Display "18° 54' 41" N, 155° 40' 42" W"
 

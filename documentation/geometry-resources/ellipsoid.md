@@ -14,7 +14,7 @@ a and b together define the flattening of the ellipsoid f: f = (a-b)/a
 
 **TsGeo** supports arbitrary ellipsoids. WGS-84 is used as default when no other ellipsoid is given. For day-to-day calculations it’s not needed to care about ellipsoids in the most cases.
 
-It’s possible to create an instance of the Ellipsoid class either by specifing a name or by providing the three parameters name, a, and 1/f.
+It’s possible to create an instance of the Ellipsoid class either by specifying a name or by providing the three parameters name, a, and 1/f.
 
 ## Default configuration
 

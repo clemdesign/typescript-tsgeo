@@ -10,7 +10,7 @@ _Version: 1.1.0_
 
 **TsGeo** is developed in order to have a simple solution to do geographical operations for [TypeScript](https://www.typescriptlang.org/) projects, language used in recent mobile projects ([Angular](https://angular.io/), [Ionic](https://ionicframework.com), ...)
 
-**TsGeo** is licensed under [MIT](http://www.opensource.org/licenses/mit-license.php) lisense.
+**TsGeo** is licensed under [MIT](http://www.opensource.org/licenses/mit-license.php) license.
 
 The project is hosted on Github: 
 - [Project site](https://github.com/clemdesign/typescript-tsgeo).

@@ -28,7 +28,7 @@ console.log(formatter.format(polygon));
 ```
 
 This snippet display the following data:
-> {"type":"Polygon","coordinates":[[20,10],[40,20],[40,30],[20,30]]}
+> {"type":"Polygon","coordinates":[[[20,10],[40,20],[40,30],[20,30]]]}
 
 ### Using Polygon class
 
@@ -50,7 +50,7 @@ console.log(polygon.format(new GeoJSON()));
 ```
 
 This snippet display the following data:
-> {"type":"Polygon","coordinates":[[20,10],[40,20],[40,30],[20,30]]}
+> {"type":"Polygon","coordinates":[[[20,10],[40,20],[40,30],[20,30]]]}
 
 ---
 

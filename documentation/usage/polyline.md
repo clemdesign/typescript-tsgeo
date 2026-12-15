@@ -11,6 +11,7 @@ To create a polyline:
 ```typescript
 import {Coordinate} from "tsgeo/Coordinate";
 import {Polyline}   from "tsgeo/Polyline";
+import {Vincenty}   from "tsgeo/Distance/Vincenty";
 
 /* Add the following in a method of TS class */
 
@@ -34,8 +35,8 @@ for (const segment of track.getSegments()) {
 ```
 
 This snippet display the following data:
-> Segment 1 length: 275.154731 kilometers  
-> Segment 2 length: 143.797789 kilometers
+> Segment 1 length: 232.26583300000001 kilometers  
+> Segment 2 length: 169.61674299999999 kilometers
 
 To get length of each segments, where points are reversed:
 
@@ -51,8 +52,8 @@ for (const segment of reverseTrack.getSegments()) {
 ```
 
 This snippet display the following data:
-> Segment 1 length: 143.797789 kilometers  
-> Segment 2 length: 275.154731 kilometers
+> Segment 1 length: 169.61674299999999 kilometers  
+> Segment 2 length: 232.26583300000001 kilometers
 
 To get the polyline length:
 
@@ -63,7 +64,7 @@ console.log('Polyline length: ' +
 ```
 
 This snippet display the following data:
-> Length: 418.95252 kilometers
+> Polyline length: 401.88257600000003 kilometers
 
 ---
 

@@ -8,6 +8,7 @@ The Vincenty's formula is used.
 
 ```typescript
 import {Coordinate} from "tsgeo/Coordinate";
+import {Line}       from "tsgeo/Line";
 import {Vincenty}   from "tsgeo/Distance/Vincenty";
 
 /* Add the following in a method of TS class */
@@ -17,7 +18,7 @@ let line = new Line(
     new Coordinate(52.6, 13.4)
 );
 
-console.log(line.getLength(new Vincenty())); // returns 13013.849
+console.log(line.getLength(new Vincenty())); // returns 13032.296
 ```
 
 ---

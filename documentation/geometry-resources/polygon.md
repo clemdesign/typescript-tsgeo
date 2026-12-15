@@ -2,7 +2,7 @@
 
 _Version: 1.1.0_
 
-A `Polyline` consists of an ordered list of locations (coordinates) like `Polyline` but its start and end points are connected.
+A `Polygon` consists of an ordered list of locations (coordinates) like `Polyline` but its start and end points are connected.
 
 ## Public Methods
 
@@ -42,7 +42,7 @@ Return true if each point of _geometry_ is contained inside the `Polygon`, false
 
 Return true if if given _point_ is contained inside the `Polygon`, false otherwise.
 
-Uses the PNPOLY algorithm by W. Randolph Franklin. Therfore some edge cases may not give the expected results, e. g. if the point resides on the polygon boundary.
+Uses the PNPOLY algorithm by W. Randolph Franklin. Therefore some edge cases may not give the expected results, e. g. if the point resides on the polygon boundary.
 
 See [http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html](http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html)
 
@@ -59,7 +59,7 @@ Return the area of the `Polygon` in square meter (m²). (number)
 
 > `getReverse()`
 
-Return a `Polyline` of where the points are reversed (`Polygon`)
+Return a `Polygon` of where the points are reversed (`Polygon`)
 
 ---
 
