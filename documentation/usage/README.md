@@ -41,6 +41,7 @@ More complex operations are possible. Please visit the following sections.
 - [Line length](line-length.md)
 - [Polyline](polyline.md)
 - [Polygon](polygon.md)
+- [Simplify](simplify.md)
 
 ---
 

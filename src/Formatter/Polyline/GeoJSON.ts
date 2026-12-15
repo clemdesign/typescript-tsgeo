@@ -25,7 +25,7 @@ export class GeoJSON implements FormatterInterface {
 
     return JSON.stringify({
       'type': 'LineString',
-      'coordinates': [points]
+      'coordinates': points
     });
   }
 

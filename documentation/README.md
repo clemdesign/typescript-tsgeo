@@ -29,6 +29,7 @@ The project is hosted on Github:
   - [Line length](usage/line-length.md)
   - [Polyline](usage/polyline.md)
   - [Polygon](usage/polygon.md)
+  - [Simplify](usage/simplify.md)
 - [Format and Output](format-and-output/README.md)
   - [Coordinate](format-and-output/coordinate.md)
   - [Polyline](format-and-output/polyline.md)

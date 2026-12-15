@@ -61,6 +61,7 @@ TsGeo provides the following features (follow the links for examples):
 - calculation of the perpendicular distance between a point and a line
 - getting segments of a polyline/polygon.
 - reversing direction of polyline/polygon.
+- simplifying polylines/polygons (Douglas-Peucker or bearing-based).
 
 ## Examples/Usage
 
@@ -107,7 +108,7 @@ Polylines can be simplified to save storage space or bandwidth. Simplification i
 ```typescript
 import {Coordinate} from "tsgeo/Coordinate";
 import {Polyline}   from "tsgeo/Polyline";
-import {Vincenty}   from "tsgeo/Distance/Vincenty";
+import {SimplifyDouglasPeucker} from "tsgeo/Processor/Polyline/SimplifyDouglasPeucker";
 
 /* Add the following in a method of TS class */
 
@@ -116,16 +117,18 @@ polyline.addPoint(new Coordinate(10.0, 10.0));
 polyline.addPoint(new Coordinate(20.0, 20.0));
 polyline.addPoint(new Coordinate(30.0, 10.0));
 
-let processor = new Simplify(polyline);
-
 // remove all points which perpendicular distance is less
 // than 1500 km from the surrounding points.
-let simplified = processor.simplify(1500000);
+let processor = new SimplifyDouglasPeucker(1500000);
+let simplified = processor.simplify(polyline);
 
 // simplified is the polyline without the second point (which
-// perpendicular distance is ~1046 km and therefore below
+// perpendicular distance is ~1044 km and therefore below
 // the simplification threshold)
+console.log(simplified.getNumberOfPoints()); // returns 2
 ```
+
+A bearing-based processor (`SimplifyBearing`) is also available, see the [documentation](https://github.com/clemdesign/typescript-tsgeo/tree/master/documentation/usage/simplify.md).
 
 ### Polygon contains a point (e.g. "GPS geofence")
 

@@ -105,7 +105,7 @@ class Polyline {
      */
     getReverse() {
         let reversed = new Polyline();
-        let points_reversed = this.points.reverse();
+        let points_reversed = this.points.slice().reverse();
         for (let point of points_reversed) {
             reversed.addPoint(point);
         }

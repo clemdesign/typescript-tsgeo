@@ -70,4 +70,4 @@ This snippet display the following data:
 
 ---
 
-[← Previous: Polyline](polyline.md) | [Contents](../README.md) | [Next: Format and Output →](../format-and-output/README.md)
+[← Previous: Polyline](polyline.md) | [Contents](../README.md) | [Next: Simplify →](simplify.md)

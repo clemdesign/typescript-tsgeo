@@ -19,7 +19,7 @@ class GeoJSON {
         }
         return JSON.stringify({
             'type': 'LineString',
-            'coordinates': [points]
+            'coordinates': points
         });
     }
 }

@@ -15,4 +15,4 @@ Output formatting is available for the following classes:
 
 ---
 
-[← Previous: Polygon](../usage/polygon.md) | [Contents](../README.md) | [Next: Coordinate →](coordinate.md)
+[← Previous: Simplify](../usage/simplify.md) | [Contents](../README.md) | [Next: Coordinate →](coordinate.md)

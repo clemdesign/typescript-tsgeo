@@ -234,7 +234,7 @@ export class Polygon implements GeometryInterface {
    */
   getReverse(): Polygon {
     let reversed = new Polygon();
-    let points_reversed = this.points.reverse();
+    let points_reversed = this.points.slice().reverse();
 
     for (let point of points_reversed) {
       reversed.addPoint(point);
