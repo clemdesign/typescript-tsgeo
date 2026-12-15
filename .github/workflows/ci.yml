@@ -1,0 +1,41 @@
+# Type-checks, tests and checks the package on every push and pull request.
+#
+# The tests run against the built package (npm run test:coverage builds it
+# first) on the Node version of .nvmrc: they rely on Node's native
+# TypeScript type stripping.
+
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm run test:coverage
+
+      - run: npm run check:package
+
+      - run: npm run docs:typecheck
