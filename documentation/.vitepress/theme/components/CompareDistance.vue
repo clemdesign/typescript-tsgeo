@@ -4,7 +4,8 @@
  * on one or several ellipsoids.
  */
 import {computed, ref, watch} from 'vue';
-import {Coordinate, Ellipsoid, Haversine, Vincenty} from 'tsgeo';
+import {withBase} from 'vitepress';
+import {Coordinate, Ellipsoid, Haversine, NotConvergingError, Vincenty} from 'tsgeo';
 import DemoLink from './DemoLink.vue';
 import GeoMap from './GeoMap.vue';
 import PositionInput from './PositionInput.vue';
@@ -65,7 +66,17 @@ const valid = computed(() => isValidPosition(pointA.value) && isValidPosition(po
 interface DistanceResult {
   label: string;
   haversine: number;
-  vincenty: number;
+  /** null when Vincenty's formula did not converge (NotConvergingError). */
+  vincenty: number | null;
+}
+
+function vincentyDistance(a: Coordinate, b: Coordinate): number | null {
+  try {
+    return a.getDistance(b, new Vincenty());
+  } catch (error) {
+    if (error instanceof NotConvergingError) return null;
+    throw error;
+  }
 }
 
 const results = computed<DistanceResult[]>(() => {
@@ -76,28 +87,23 @@ const results = computed<DistanceResult[]>(() => {
     return {
       label,
       haversine: a.getDistance(b, new Haversine()),
-      vincenty: a.getDistance(b, new Vincenty()),
+      vincenty: vincentyDistance(a, b),
     };
   });
 });
 
-/** Vincenty returns 0 when it does not converge: detect it for distinct points. */
-function hasConverged(result: DistanceResult): boolean {
-  return !(result.vincenty === 0 && result.haversine > 0);
-}
-
-const notConverging = computed(() => results.value.some(result => !hasConverged(result)));
+const notConverging = computed(() => results.value.some(result => result.vincenty === null));
 
 const rows = computed<ResultRow[]>(() => results.value.map(result => {
-  const failed = !hasConverged(result);
+  const vincenty = result.vincenty;
   return {
     label: result.label,
-    warning: failed,
+    warning: vincenty === null,
     cells: [
       formatDistance(result.haversine),
-      failed ? '0 (did not converge)' : formatDistance(result.vincenty),
-      failed ? '—' : formatMeters(Math.abs(result.vincenty - result.haversine)),
-      failed ? '—' : formatPercent(result.vincenty, result.haversine),
+      vincenty === null ? 'did not converge' : formatDistance(vincenty),
+      vincenty === null ? '—' : formatMeters(Math.abs(vincenty - result.haversine)),
+      vincenty === null ? '—' : formatPercent(vincenty, result.haversine),
     ],
   };
 }));
@@ -110,7 +116,7 @@ const ellipsoidRows = computed<ResultRow[]>(() => {
     label: `${result.label} vs ${reference.label}`,
     cells: [
       formatMeters(result.haversine - reference.haversine),
-      hasConverged(result) && hasConverged(reference) ? formatMeters(result.vincenty - reference.vincenty) : '—',
+      result.vincenty !== null && reference.vincenty !== null ? formatMeters(result.vincenty - reference.vincenty) : '—',
     ],
   }));
 });
@@ -174,7 +180,8 @@ function onMapClick(position: LatLng): void {
                    caption="Distance between A and B"/>
       <div v-if="notConverging" class="demo-warning" role="status">
         <strong>Vincenty did not converge.</strong> For nearly antipodal points, the iteration of Vincenty's formula
-        does not converge; TsGeo currently returns <code>0</code> in that case, without error. Use Haversine for such points.
+        does not converge: <code>getDistance()</code> throws a <code>NotConvergingError</code>. Haversine always gives
+        a result: use it as a fallback (see <a :href="withBase('/usage/errors')">Errors</a>).
       </div>
       <ResultTable v-if="showEllipsoids && ellipsoidRows.length > 0" :headers="['Haversine', 'Vincenty']" :rows="ellipsoidRows"
                    caption="Effect of the ellipsoid"/>

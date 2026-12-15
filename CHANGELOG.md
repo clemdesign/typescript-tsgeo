@@ -51,6 +51,7 @@ Breaking release: the package now has a single entry point. See "Migrating from 
 - `BearingSpherical.calculateBearing()` threw a `RangeError` for every bearing between 180° and 360°, and `calculateFinalBearing()` always did
 - `BearingSpherical.calculateDestination()` returned a wrong longitude (a destination requested at 1000 km could land 930 km away) and did not normalise it to [-180, 180]
 - `BearingEllipsoidal` returned `-999` for two equal points; the bearings are now `0`, as with `BearingSpherical`
+- `BearingSpherical.calculateDestination()` returned a coordinate on the default ellipsoid (WGS-84) instead of the ellipsoid of the start point
 - `SimplifyBearing` gave wrong results on tracks with repeated points (a stop on a GPS track): consecutive equal points are now removed first
 - Documentation: `Array<…>` return types were hidden on GitHub (read as HTML tags)
 

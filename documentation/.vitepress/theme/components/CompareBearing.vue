@@ -6,7 +6,8 @@
  * - "Destination": point reached from A with a bearing and a distance.
  */
 import {computed, ref} from 'vue';
-import {BearingEllipsoidal, BearingSpherical, Coordinate, Haversine, Vincenty} from 'tsgeo';
+import {withBase} from 'vitepress';
+import {BearingEllipsoidal, BearingSpherical, Coordinate, Haversine, NotConvergingError, Vincenty} from 'tsgeo';
 import DemoLink from './DemoLink.vue';
 import GeoMap from './GeoMap.vue';
 import PositionInput from './PositionInput.vue';
@@ -41,40 +42,33 @@ function coordinate(position: LatLng): Coordinate {
   return new Coordinate(position.lat, position.lng);
 }
 
-/** BearingEllipsoidal returns -999 when Vincenty's inverse formula does not converge. */
-function isFailure(value: number): boolean {
-  return value === -999 || !Number.isFinite(value);
-}
-
-/** Result of a library call that may throw. */
-type Attempt<T> = {ok: true; value: T} | {ok: false; error: string};
+/**
+ * Result of a call to BearingEllipsoidal (or Vincenty), which throws a
+ * NotConvergingError for nearly antipodal points.
+ */
+type Attempt<T> = {ok: true; value: T} | {ok: false};
 
 function attempt<T>(call: () => T): Attempt<T> {
   try {
     return {ok: true, value: call()};
   } catch (error) {
-    return {ok: false, error: error instanceof Error ? error.name : String(error)};
+    if (error instanceof NotConvergingError) return {ok: false};
+    throw error;
   }
 }
 
 /** Text of a bearing cell: the angle, or why there is none. */
 function bearingCell(result: Attempt<number>): string {
-  if (!result.ok) return `error (${result.error})`;
-  if (isFailure(result.value)) return `${result.value} (did not converge)`;
-  return formatAngle(result.value);
+  return result.ok ? formatAngle(result.value) : 'did not converge';
 }
 
 function isValidBearing(result: Attempt<number>): result is {ok: true; value: number} {
-  return result.ok && !isFailure(result.value);
+  return result.ok;
 }
 
-/** Set when a BearingSpherical method threw an error. */
-const sphericalError = computed(() => {
-  const inverseResult = mode.value === 'inverse' ? inverse.value : null;
-  const directResult = mode.value === 'direct' ? direct.value : null;
-  return (inverseResult !== null && (!inverseResult.sphericalInitial.ok || !inverseResult.sphericalFinal.ok))
-    || (directResult !== null && !directResult.sphericalFinal.ok);
-});
+function distanceCell(result: Attempt<number>): string {
+  return result.ok ? formatMeters(result.value) : 'did not converge';
+}
 
 // --- Between two points -----------------------------------------------------
 
@@ -83,31 +77,28 @@ const inverse = computed(() => {
   const a = coordinate(pointA.value);
   const b = coordinate(pointB.value);
   return {
-    sphericalInitial: attempt(() => spherical.calculateBearing(a, b)),
-    sphericalFinal: attempt(() => spherical.calculateFinalBearing(a, b)),
+    sphericalInitial: spherical.calculateBearing(a, b),
+    sphericalFinal: spherical.calculateFinalBearing(a, b),
     ellipsoidalInitial: attempt(() => ellipsoidal.calculateBearing(a, b)),
     ellipsoidalFinal: attempt(() => ellipsoidal.calculateFinalBearing(a, b)),
   };
 });
 
 const inverseFailed = computed(() => inverse.value !== null
-  && [inverse.value.ellipsoidalInitial, inverse.value.ellipsoidalFinal].some(result => result.ok && isFailure(result.value)));
+  && [inverse.value.ellipsoidalInitial, inverse.value.ellipsoidalFinal].some(result => !result.ok));
 
 const inverseRows = computed<ResultRow[]>(() => {
   const result = inverse.value;
   if (!result) return [];
-  const row = (label: string, sphericalValue: Attempt<number>, ellipsoidalValue: Attempt<number>): ResultRow => {
-    const both = isValidBearing(sphericalValue) && isValidBearing(ellipsoidalValue);
-    return {
-      label,
-      warning: !isValidBearing(sphericalValue) || !isValidBearing(ellipsoidalValue),
-      cells: [
-        bearingCell(sphericalValue),
-        bearingCell(ellipsoidalValue),
-        both ? formatAngle(angleDifference(sphericalValue.value, ellipsoidalValue.value)) : '—',
-      ],
-    };
-  };
+  const row = (label: string, sphericalValue: number, ellipsoidalValue: Attempt<number>): ResultRow => ({
+    label,
+    warning: !isValidBearing(ellipsoidalValue),
+    cells: [
+      formatAngle(sphericalValue),
+      bearingCell(ellipsoidalValue),
+      isValidBearing(ellipsoidalValue) ? formatAngle(angleDifference(sphericalValue, ellipsoidalValue.value)) : '—',
+    ],
+  });
   return [
     row('Initial bearing (at A)', result.sphericalInitial, result.ellipsoidalInitial),
     row('Final bearing (at B)', result.sphericalFinal, result.ellipsoidalFinal),
@@ -124,7 +115,6 @@ const direct = computed(() => {
   const start = coordinate(pointA.value);
   const distance = distanceKm.value * 1000;
   const sphericalDestination = spherical.calculateDestination(start, bearing.value, distance);
-  // BearingEllipsoidal throws null when the direct formula does not converge
   const ellipsoidalDestination = attempt(() => ellipsoidal.calculateDestination(start, bearing.value, distance));
   const ellipsoidalFinal = attempt(() => ellipsoidal.calculateDestinationFinalBearing(start, bearing.value, distance));
   const sphericalPosition = {lat: sphericalDestination.getLat(), lng: normalizeLng(sphericalDestination.getLng())};
@@ -135,24 +125,17 @@ const direct = computed(() => {
     distance,
     sphericalPosition,
     ellipsoidalPosition,
-    sphericalFinal: attempt(() => spherical.calculateFinalBearing(start, coordinate(sphericalPosition))),
+    sphericalFinal: spherical.calculateFinalBearing(start, coordinate(sphericalPosition)),
     ellipsoidalFinal,
-    // Check: the destination must be at the requested distance from the start
+    // Check: each destination is at the requested distance from the start
     sphericalCheck: start.getDistance(coordinate(sphericalPosition), new Haversine()),
-    ellipsoidalCheck: ellipsoidalPosition ? start.getDistance(coordinate(ellipsoidalPosition), new Vincenty()) : NaN,
+    ellipsoidalCheck: ellipsoidalPosition
+      ? attempt(() => start.getDistance(coordinate(ellipsoidalPosition), new Vincenty()))
+      : null,
     gap: ellipsoidalPosition
-      ? coordinate(sphericalPosition).getDistance(coordinate(ellipsoidalPosition), new Vincenty())
-      : NaN,
+      ? attempt(() => coordinate(sphericalPosition).getDistance(coordinate(ellipsoidalPosition), new Vincenty()))
+      : null,
   };
-});
-
-/** Relative error tolerated by the check (Haversine and Vincenty round to the millimeter). */
-const CHECK_TOLERANCE = 0.001;
-
-const sphericalCheckFailed = computed(() => {
-  const result = direct.value;
-  return result !== null && result.distance > 0
-    && Math.abs(result.sphericalCheck - result.distance) / result.distance > CHECK_TOLERANCE;
 });
 
 const directRows = computed<ResultRow[]>(() => {
@@ -166,18 +149,16 @@ const directRows = computed<ResultRow[]>(() => {
     },
     {
       label: 'Final bearing (at destination)',
-      warning: !isValidBearing(result.sphericalFinal),
-      cells: [bearingCell(result.sphericalFinal), ellipsoidalPosition ? bearingCell(result.ellipsoidalFinal) : '—'],
+      cells: [formatAngle(result.sphericalFinal), ellipsoidalPosition ? bearingCell(result.ellipsoidalFinal) : '—'],
     },
     {
       label: 'Check: distance from the start',
-      warning: sphericalCheckFailed.value,
-      cells: [formatMeters(result.sphericalCheck), ellipsoidalPosition ? formatMeters(result.ellipsoidalCheck) : '—'],
+      cells: [formatMeters(result.sphericalCheck), result.ellipsoidalCheck ? distanceCell(result.ellipsoidalCheck) : '—'],
     },
     {
       label: 'Gap between the two destinations',
       strong: true,
-      cells: [Number.isFinite(result.gap) ? formatMeters(result.gap, 1) : '—', ''],
+      cells: [result.gap?.ok ? formatMeters(result.gap.value, 1) : '—', ''],
     },
   ];
 });
@@ -275,7 +256,8 @@ function onMapClick(position: LatLng): void {
                      caption="Bearings from A to B"/>
         <div v-if="inverseFailed" class="demo-warning" role="status">
           <strong>Vincenty did not converge.</strong> For nearly antipodal points, <code>BearingEllipsoidal</code>
-          currently returns <code>-999</code> instead of a bearing. Use <code>BearingSpherical</code> for such points.
+          throws a <code>NotConvergingError</code>. <code>BearingSpherical</code> always gives a result: use it as a
+          fallback (see <a :href="withBase('/usage/errors')">Errors</a>).
         </div>
       </template>
     </template>
@@ -284,18 +266,8 @@ function onMapClick(position: LatLng): void {
       <template v-else>
         <ResultTable :headers="['Spherical', 'Ellipsoidal (Vincenty)']" :rows="directRows"
                      :caption="`Destination from A, bearing ${bearing}°, ${distanceKm} km`"/>
-        <div v-if="sphericalCheckFailed" class="demo-warning" role="status">
-          <strong>Known issue in TsGeo 2.0.0.</strong> The spherical destination is not at the requested distance:
-          the longitude computed by <code>BearingSpherical.calculateDestination()</code> is wrong when the bearing
-          is neither 0° nor 180°. Use <code>BearingEllipsoidal</code> to compute destinations.
-        </div>
       </template>
     </template>
-    <div v-if="sphericalError" class="demo-warning" role="status">
-      <strong>Known issue in TsGeo 2.0.0.</strong> <code>BearingSpherical</code> throws a <code>RangeError</code>:
-      <code>calculateFinalBearing()</code> always fails, and <code>calculateBearing()</code> fails for bearings
-      between 180° and 360° (westwards). Use <code>BearingEllipsoidal</code> meanwhile.
-    </div>
     <DemoLink v-if="compact" to="bearing"/>
   </div>
 </template>

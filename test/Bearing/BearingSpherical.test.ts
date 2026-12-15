@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
-import {BearingEllipsoidal, BearingSpherical, Coordinate, Haversine} from 'tsgeo';
+import {BearingEllipsoidal, BearingSpherical, Coordinate, Ellipsoid, Haversine} from 'tsgeo';
 import {assertAngleClose, assertClose, assertPosition} from '../helpers.ts';
 
 describe('BearingSpherical', () => {
@@ -30,6 +30,14 @@ describe('BearingSpherical', () => {
 
   it('calculateDestination() towards the north moves along the meridian', () => {
     assertPosition(bearing.calculateDestination(start, 0, 100000), 52.5 + 100000 * degreesPerMetre, 13.5, 1e-9);
+  });
+
+  it('calculateDestination() keeps the ellipsoid of the start point', () => {
+    const grs80 = Ellipsoid.createDefault('GRS-80');
+    const start = new Coordinate(52.5, 13.5, grs80);
+    const destination = bearing.calculateDestination(start, 90, 1000);
+    assert.equal(destination.getEllipsoid(), grs80);
+    assertClose(start.getDistance(destination, new Haversine()), 1000, 0.001);
   });
 
   it('calculateDestination() with a distance of 0 returns the start point', () => {

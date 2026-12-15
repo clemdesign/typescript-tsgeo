@@ -3,7 +3,7 @@
 **TsGeo** computes the distance between two coordinates with one of two formulas, both implementing `DistanceInterface`:
 
 - **Haversine** considers the Earth as a **sphere**, whose radius is the arithmetic mean radius of the ellipsoid of the coordinates (6,371,008.8 m for WGS-84). It is fast and always gives a result.
-- **Vincenty** computes the distance on the **ellipsoid** itself (the Earth is flattened at the poles). It is accurate to the millimeter, but iterative: it is slower, and it does not converge for nearly antipodal points.
+- **Vincenty** computes the distance on the **ellipsoid** itself (the Earth is flattened at the poles). It is accurate to the millimeter, but iterative: it is slower, and it does not converge for nearly antipodal points: it then throws a `NotConvergingError` (see [Errors](../usage/errors.md)).
 
 The difference between both formulas stays below 0.6 %: about 0.2 % between Mauna Kea and Haleakala (≈ 250 m for 128 km), 0.27 % between Paris and New York (≈ 16 km). Use Vincenty when precision matters, Haversine when speed or robustness matters.
 

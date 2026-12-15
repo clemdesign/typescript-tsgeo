@@ -77,6 +77,6 @@ export class BearingSpherical implements BearingInterface {
     // normalise the longitude to [-180, 180)
     lambda2 = MathMore.fmod(lambda2 + 3 * Math.PI, 2 * Math.PI) - Math.PI;
 
-    return new Coordinate(MathMore.rad2deg(phi2), MathMore.rad2deg(lambda2));
+    return new Coordinate(MathMore.rad2deg(phi2), MathMore.rad2deg(lambda2), point.getEllipsoid());
   }
 }

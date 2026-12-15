@@ -15,7 +15,7 @@ Both offer:
 | `calculateFinalBearing(point1, point2)` | Final bearing when arriving at `point2`, in degrees |
 | `calculateDestination(point, bearing, distance)` | `Coordinate` reached from `point` with a bearing (degrees) and a distance (meters) |
 
-`BearingEllipsoidal` also provides `calculateDestinationFinalBearing(point, bearing, distance)`.
+`BearingEllipsoidal` also provides `calculateDestinationFinalBearing(point, bearing, distance)`. For nearly antipodal points, Vincenty's formulae do not converge and `BearingEllipsoidal` throws a `NotConvergingError`; `BearingSpherical` always gives a result (see [Errors](../usage/errors.md)). For two equal points, both return a bearing of `0`.
 
 <CompareBearing />
 
