@@ -1,3 +1,5 @@
+![TsGeo](docs/images/tsgeo.jpg)
+
 # TsGeo - A Simple Geo Library for [TypeScript](https://www.typescriptlang.org/)
 
 TsGeo provides abstractions to geographical coordinates (including support for different ellipsoids) and allows you to calculate geographical distances between coordinates with high precision.
@@ -26,7 +28,7 @@ This project is an adaptation of [phpgeo](https://github.com/mjaschen/phpgeo) of
 
 ## Documentation
 
-This project is based on [phpgeo](https://github.com/mjaschen/phpgeo) so to know the possibilities of this library, you can consult documentation of **phpgeo**:  https://phpgeo.marcusjaschen.de/
+The complete documentation of **TsGeo** is available in the [`docs/`](https://github.com/clemdesign/typescript-tsgeo/tree/master/docs) directory of this repository.
 
 
 ## Installation
@@ -46,8 +48,6 @@ This will install the TsGeo library into your `/node_modules/tsgeo` directy with
 To install this library, just download the zip version of this repository and unzip the content of `/src` sub-directory in your application project. 
 
 ## Features
-
-**Info:** Transcription of documentation related to _TypeScript_ version is not done. So, please refer to the **[documentation site](https://phpgeo.marcusjaschen.de/)** of **phpgeo** for complete and up-to-date documentation!
 
 TsGeo provides the following features (follow the links for examples):
 
@@ -211,7 +211,7 @@ console.log(coordinate.format(new GeoJSON())); // { "type" : "point" , "coordina
 
 ## Credits
 
-* [phpgeo](https://github.com/mjaschen/phpgeo) of [Marcus Jaschen](https://github.com/mjaschen)
+**TsGeo** is a TypeScript adaptation of [phpgeo](https://github.com/mjaschen/phpgeo), the PHP library by [Marcus Jaschen](https://github.com/mjaschen). Its features, algorithms and documentation are based on phpgeo, whose full documentation is available at https://phpgeo.marcusjaschen.de/.
 
 ## License
 
