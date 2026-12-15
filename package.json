@@ -1,0 +1,42 @@
+{
+  "name": "tsgeo",
+  "version": "1.2.2",
+  "description": "TsGeo provides abstractions to geographical coordinates (including support for different ellipsoids) and allows you to calculate geographical distances between coordinates with high precision.",
+  "keywords": [
+    "typescript",
+    "geolocation",
+    "geographical",
+    "coordinates",
+    "GeoJSON",
+    "GPS",
+    "distance",
+    "vincenty",
+    "haversine"
+  ],
+  "homepage": "https://github.com/clemdesign/typescript-tsgeo",
+  "bugs": {
+    "url": "https://github.com/clemdesign/typescript-tsgeo/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clemdesign/typescript-tsgeo.git"
+  },
+  "license": "MIT",
+  "author": "clemdesign",
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
