@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
-import {Coordinate, Ellipsoid, Haversine} from 'tsgeo';
-import {assertClose, assertThrowsNamed, HALEAKALA, MAUNA_KEA, NEAR_ANTIPODAL} from '../helpers.ts';
+import {Coordinate, Ellipsoid, Haversine, NotMatchingEllipsoidError} from 'tsgeo';
+import {assertClose, HALEAKALA, MAUNA_KEA, NEAR_ANTIPODAL} from '../helpers.ts';
 
 describe('Haversine', () => {
   const haversine = new Haversine();
@@ -37,8 +37,8 @@ describe('Haversine', () => {
     assertClose(haversine.getDistance(new Coordinate(0, 0, sphere), new Coordinate(0, 90, sphere)), 1000 * Math.PI / 2, 0.0005);
   });
 
-  it('getDistance() throws NotMatchingEllipsoidError for different ellipsoids', {todo: 'known bug'}, () => {
+  it('getDistance() throws NotMatchingEllipsoidError for different ellipsoids', () => {
     const grs80 = new Coordinate(52.6, 13.4, Ellipsoid.createDefault('GRS-80'));
-    assertThrowsNamed(() => haversine.getDistance(new Coordinate(52.5, 13.5), grs80), 'NotMatchingEllipsoidError');
+    assert.throws(() => haversine.getDistance(new Coordinate(52.5, 13.5), grs80), NotMatchingEllipsoidError);
   });
 });

@@ -10,6 +10,7 @@
  */
 
 import {BearingEllipsoidal} from "../../Bearing/BearingEllipsoidal.js";
+import {Coordinate} from "../../Coordinate.js";
 import {GeometryInterface} from "../../GeometryInterface.js";
 import {Polygon} from "../../Polygon.js";
 import {Polyline} from "../../Polyline.js";
@@ -49,6 +50,9 @@ export class SimplifyBearing implements SimplifyInterface {
    *    smaller than the threshold angle, remove the middle point p2
    * 4. start again at (1.) as long as the polyline contains more points
    *
+   * Consecutive equal points (a stop on a GPS track) are removed first: a
+   * zero-length segment has no bearing.
+   *
    * A Polygon is also accepted. Any other geometry is returned unchanged.
    *
    * @param {GeometryInterface} geometry
@@ -56,27 +60,31 @@ export class SimplifyBearing implements SimplifyInterface {
    */
   simplifyGeometry(geometry: GeometryInterface): GeometryInterface {
     let result: Polyline | Polygon;
-    let counterPoints: number;
+    let minimumPoints: number;
 
     if (geometry instanceof Polygon) {
-      counterPoints = geometry.getNumberOfPoints();
       result = new Polygon();
-      if (counterPoints <= 3) {
-        return SimplifyBearing.copy(geometry, result);
-      }
+      minimumPoints = 4;
     } else if (geometry instanceof Polyline) {
-      counterPoints = geometry.getNumberOfPoints();
       result = new Polyline();
-      if (counterPoints < 3) {
-        return SimplifyBearing.copy(geometry, result);
-      }
+      minimumPoints = 3;
     } else {
       return geometry;
     }
 
-    let bearingCalc = new BearingEllipsoidal();
+    // a repeated point makes a zero-length segment, which has no bearing:
+    // keep only the first of consecutive equal points
+    let points = SimplifyBearing.removeRepeatedPoints(geometry.getPoints());
+    let counterPoints = points.length;
 
-    let points = geometry.getPoints();
+    if (counterPoints < minimumPoints) {
+      for (let point of points) {
+        result.addPoint(point);
+      }
+      return result;
+    }
+
+    let bearingCalc = new BearingEllipsoidal();
 
     let index = 0;
 
@@ -109,13 +117,18 @@ export class SimplifyBearing implements SimplifyInterface {
   }
 
   /**
-   * Shallow copy of a geometry (equivalent of PHP `clone`).
+   * Removes consecutive equal points (same latitude and longitude).
    */
-  private static copy<T extends Polyline | Polygon>(source: Polyline | Polygon, target: T): T {
-    for (let point of source.getPoints()) {
-      target.addPoint(point);
+  private static removeRepeatedPoints(points: Array<Coordinate>): Array<Coordinate> {
+    let result: Array<Coordinate> = [];
+
+    for (let point of points) {
+      let previous = result[result.length - 1];
+      if (previous === undefined || previous.getLat() !== point.getLat() || previous.getLng() !== point.getLng()) {
+        result.push(point);
+      }
     }
 
-    return target;
+    return result;
   }
 }

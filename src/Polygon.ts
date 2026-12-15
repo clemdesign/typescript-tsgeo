@@ -187,43 +187,53 @@ export class Polygon implements GeometryInterface {
   }
 
   /**
-   * Calculates the polygon area.
+   * Calculates the polygon area, in square metres.
    *
-   * This algorithm gives inaccurate results as it ignores
-   * ellipsoid parameters other than to arithmetic mean radius.
-   * The error should be < 1 % for small areas.
+   * The polygon is taken on a sphere whose radius is the arithmetic mean
+   * radius of the first point's ellipsoid, with great circle edges (as the
+   * segment lengths). The area is its spherical excess (Van Oosterom and
+   * Strackee formula, summed over a fan of triangles): it does not depend on
+   * the first point nor on the orientation of the polygon. Other ellipsoid
+   * parameters are ignored.
+   *
+   * The polygon must be simple (no crossing edges) and smaller than a
+   * hemisphere.
    *
    * @return number
    */
   getArea(): number {
-    let area = 0;
-
     if (this.getNumberOfPoints() <= 2) {
-      return area;
+      return 0;
     }
 
-    let referencePoint = this.points[0];
-    let radius = referencePoint.getEllipsoid().getArithmeticMeanRadius();
-    let segments = this.getSegments();
+    let radius = this.points[0].getEllipsoid().getArithmeticMeanRadius();
+    let vectors = this.points.map((point) => Polygon.toUnitVector(point));
+    let first = vectors[0];
+    let solidAngle = 0;
 
-    for (let segment of segments) {
-      /** @var {Coordinate} point1 */
-      let point1 = segment.getPoint1();
-      /** @var {Coordinate} point2 */
-      let point2 = segment.getPoint2();
-
-      let x1 = MathMore.deg2rad(point1.getLng() - referencePoint.getLng()) * Math.cos(MathMore.deg2rad(point1.getLat()));
-      let y1 = MathMore.deg2rad(point1.getLat() - referencePoint.getLat());
-
-      let x2 = MathMore.deg2rad(point2.getLng() - referencePoint.getLng()) * Math.cos(MathMore.deg2rad(point2.getLat()));
-      let y2 = MathMore.deg2rad(point2.getLat() - referencePoint.getLat());
-
-      area += (x2 * y1 - x1 * y2);
+    for (let i = 1; i < vectors.length - 1; i++) {
+      let b = vectors[i];
+      let c = vectors[i + 1];
+      // signed solid angle of the spherical triangle (first, b, c)
+      let tripleProduct = first[0] * (b[1] * c[2] - b[2] * c[1])
+        - first[1] * (b[0] * c[2] - b[2] * c[0])
+        + first[2] * (b[0] * c[1] - b[1] * c[0]);
+      let denominator = 1 + Polygon.dot(first, b) + Polygon.dot(b, c) + Polygon.dot(first, c);
+      solidAngle += 2 * Math.atan2(tripleProduct, denominator);
     }
 
-    area *= 0.5 * radius ** 2;
+    return Math.abs(solidAngle) * radius ** 2;
+  }
 
-    return Math.abs(area);
+  private static toUnitVector(point: Coordinate): [number, number, number] {
+    let lat = MathMore.deg2rad(point.getLat());
+    let lng = MathMore.deg2rad(point.getLng());
+
+    return [Math.cos(lat) * Math.cos(lng), Math.cos(lat) * Math.sin(lng), Math.sin(lat)];
+  }
+
+  private static dot(a: [number, number, number], b: [number, number, number]): number {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   }
 
   /**

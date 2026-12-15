@@ -36,34 +36,34 @@ describe('BearingSpherical', () => {
     assertPosition(bearing.calculateDestination(start, 0, 0), 52.5, 13.5, 1e-12);
   });
 
-  it('calculateBearing() towards the south and the west', {todo: 'known bug'}, () => {
+  it('calculateBearing() towards the south and the west', () => {
     assertAngleClose(bearing.calculateBearing(origin, new Coordinate(-1, 0)), 180, 1e-9);
     assertAngleClose(bearing.calculateBearing(origin, new Coordinate(0, -1)), 270, 1e-9);
     const value = bearing.calculateBearing(origin, new Coordinate(-1, -1));
     assert.ok(value >= 0 && value < 360, `${value}`);
   });
 
-  it('calculateBearing() agrees with the ellipsoidal bearing in every quadrant', {todo: 'known bug'}, () => {
+  it('calculateBearing() agrees with the ellipsoidal bearing in every quadrant', () => {
     for (const end of [new Coordinate(52.6, 13.4), new Coordinate(51.5, 12.5), new Coordinate(51.5, 14.5), new Coordinate(53.5, 15.5)]) {
       assertAngleClose(bearing.calculateBearing(start, end), ellipsoidal.calculateBearing(start, end), 0.5);
     }
   });
 
-  it('calculateFinalBearing() returns the bearing at the arrival', {todo: 'known bug'}, () => {
+  it('calculateFinalBearing() returns the bearing at the arrival', () => {
     assertAngleClose(bearing.calculateFinalBearing(origin, new Coordinate(0, 1)), 90, 1e-9);
     assertAngleClose(bearing.calculateFinalBearing(origin, new Coordinate(0, -1)), 270, 1e-9);
     const end = new Coordinate(52.6, 13.4);
     assertAngleClose(bearing.calculateFinalBearing(start, end), ellipsoidal.calculateFinalBearing(start, end), 0.5);
   });
 
-  it('calculateDestination() lands at the requested distance', {todo: 'known bug'}, () => {
+  it('calculateDestination() lands at the requested distance', () => {
     for (const direction of [45, 90, 135, 225, 270, 315]) {
       const destination = bearing.calculateDestination(start, direction, 1000000);
       assertClose(new Haversine().getDistance(start, destination), 1000000, 1);
     }
   });
 
-  it('calculateDestination() towards the east agrees with the ellipsoidal destination', {todo: 'known bug'}, () => {
+  it('calculateDestination() towards the east agrees with the ellipsoidal destination', () => {
     // 1000 km east: the correct spherical formula lands ≈ 3.2 km from the
     // ellipsoidal destination (shape of the Earth), the current one ≈ 24 km.
     const spherical = bearing.calculateDestination(start, 90, 1000000);
@@ -72,7 +72,7 @@ describe('BearingSpherical', () => {
     assert.ok(gap < 5000, `less than 5 km apart, got ${gap} m`);
   });
 
-  it('calculateDestination() keeps the longitude in [-180, 180]', {todo: 'known bug'}, () => {
+  it('calculateDestination() keeps the longitude in [-180, 180]', () => {
     assertPosition(bearing.calculateDestination(new Coordinate(0, 179.9), 90, 50000), 0, -179.65084, 0.001);
   });
 });

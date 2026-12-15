@@ -60,10 +60,22 @@ describe('SimplifyBearing', () => {
     assert.equal(new SimplifyBearing(10).simplifyGeometry(point), point);
   });
 
-  it('a turn on a repeated point is kept', {todo: 'known bug'}, () => {
+  it('a turn on a repeated point is kept', () => {
     // north, the same point twice (GPS stop), then east: the corner must stay
     const source = polyline([[52.5, 13.5], [52.6, 13.5], [52.6, 13.5], [52.6, 13.7]]);
     const simplified = new SimplifyBearing(10).simplify(source);
     assert.deepEqual(positions(simplified.getPoints()), [[52.5, 13.5], [52.6, 13.5], [52.6, 13.7]]);
+  });
+
+  it('a repeated point on a straight track adds no turn', () => {
+    // eastwards, the same point twice: a zero-length segment has no direction
+    const source = polyline([[52.6, 13.3], [52.6, 13.5], [52.6, 13.5], [52.6, 13.7]]);
+    const simplified = new SimplifyBearing(10).simplify(source);
+    assert.deepEqual(positions(simplified.getPoints()), [[52.6, 13.3], [52.6, 13.7]]);
+  });
+
+  it('repeated points are removed, the last point is kept', () => {
+    const source = polyline([[0, 0], [0, 0], [0, 1], [0, 1]]);
+    assert.deepEqual(positions(new SimplifyBearing(10).simplify(source).getPoints()), [[0, 0], [0, 1]]);
   });
 });

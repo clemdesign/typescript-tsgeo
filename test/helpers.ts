@@ -38,14 +38,6 @@ export function assertPosition(actual: Coordinate, lat: number, lng: number, tol
   assertClose(actual.getLng(), lng, tolerance, `longitude: expected ${lng} ± ${tolerance}, got ${actual.getLng()}`);
 }
 
-/**
- * Asserts that a function throws an error whose `name` is `name`
- * (compared by name: the error classes are not part of the library yet).
- */
-export function assertThrowsNamed(fn: () => unknown, name: string): void {
-  assert.throws(fn, (error: unknown) => error instanceof Error && error.name === name);
-}
-
 export function coordinates(points: Array<[number, number]>): Array<Coordinate> {
   return points.map(([lat, lng]) => new Coordinate(lat, lng));
 }

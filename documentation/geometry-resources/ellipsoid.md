@@ -12,7 +12,7 @@ a and b together define the flattening of the ellipsoid f: f = (a-b)/a
 
 > **TsGeo** is based on [phpgeo](https://phpgeo.marcusjaschen.de/#_ellipsoid) so the same algorithm is used. **TsGeo**'s ellipsoids are defined by a and 1/f instead of a and b.
 
-**TsGeo** supports arbitrary ellipsoids. WGS-84 is used as default when no other ellipsoid is given. For day-to-day calculations it’s not needed to care about ellipsoids in the most cases.
+**TsGeo** supports arbitrary ellipsoids. WGS-84 is used as default when no other ellipsoid is given. For day-to-day calculations it’s not needed to care about ellipsoids in the most cases. Distances are only computed between coordinates of the same ellipsoid: otherwise a `NotMatchingEllipsoidError` is thrown (see [Errors](../usage/errors.md)).
 
 It’s possible to create an instance of the Ellipsoid class either by specifying a name or by providing the three parameters name, a, and 1/f.
 
@@ -62,7 +62,7 @@ See [http://home.online.no/~sigurdhu/WGS84_Eng.html](http://home.online.no/~sigu
 
 > `createDefault(name = 'WGS-84': string)`
 
-Return an `Ellipsoid` using the default configuration by _name_.
+Return an `Ellipsoid` using the default configuration by _name_ (`'WGS-84'` or `'GRS-80'`). Throws a `RangeError` for any other name.
 
 > `createFromArray(config: Array)`
 

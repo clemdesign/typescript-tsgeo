@@ -74,7 +74,11 @@ describe('DecimalMinutes', () => {
     assert.equal(formatter.getLngSuffix(-1), ' W');
   });
 
-  it('setUnits() rejects an unknown unit type', {todo: 'known bug'}, () => {
+  it('setUnits() can be chained', () => {
+    assert.equal(new DecimalMinutes().setUnits(DecimalMinutes.UNITS_ASCII).useCardinalLetters(true).format(new Coordinate(43.62310, -70.20787)), '43° 37.386\' N 070° 12.472\' W');
+  });
+
+  it('setUnits() rejects an unknown unit type', () => {
     assert.throws(() => new DecimalMinutes().setUnits('foo'), RangeError);
   });
 

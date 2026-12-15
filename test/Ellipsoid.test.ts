@@ -48,7 +48,9 @@ describe('Ellipsoid', () => {
     assertClose(ellipsoid.getArithmeticMeanRadius(), (2 * ellipsoid.getA() + ellipsoid.getB()) / 3, 1e-6);
   });
 
-  it('createDefault() rejects an unknown name with a clear error', {todo: 'known bug'}, () => {
+  it('createDefault() rejects an unknown name with a clear error', () => {
     assert.throws(() => Ellipsoid.createDefault('foo'), RangeError);
+    assert.throws(() => Ellipsoid.createDefault('foo'), /Unknown ellipsoid "foo": use one of "WGS-84", "GRS-80"/);
+    assert.throws(() => Ellipsoid.createDefault('toString'), RangeError);
   });
 });

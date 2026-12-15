@@ -30,7 +30,7 @@ console.log(simplified.getNumberOfPoints()); // returns 2
 
 ## Bearing
 
-`SimplifyBearing` walks through the points and removes each point where the bearing (direction) changes by less than the _bearing angle_ (in degrees).
+`SimplifyBearing` walks through the points and removes each point where the bearing (direction) changes by less than the _bearing angle_ (in degrees). Consecutive equal points (a stop on a GPS track) are removed first, as a zero-length segment has no direction; the first and the last points are always kept.
 
 ```typescript
 import {Coordinate, Polyline, SimplifyBearing} from "tsgeo";

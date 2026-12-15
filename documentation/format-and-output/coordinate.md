@@ -61,6 +61,8 @@ console.log(coordinate.format(formatter))         // Display "18° 54' 41" N, 15
 
 ```
 
+`setUnits()` of `DecimalMinutes` and `DMS` accepts `UNITS_UTF8` (default) or `UNITS_ASCII`; any other value throws a `RangeError`.
+
 ### GeoJSON
 
 ```typescript

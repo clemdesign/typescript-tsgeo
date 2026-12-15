@@ -13,7 +13,7 @@ const cjs = require('tsgeo');
 const RUNTIME_EXPORTS = [
   'BearingEllipsoidal', 'BearingSpherical', 'Bounds', 'Coordinate', 'CoordinateGeoJSON', 'DMS',
   'DecimalDegrees', 'DecimalMinutes', 'DirectVincentyBearing', 'Ellipsoid', 'Haversine',
-  'InverseVincentyBearing', 'Line', 'PerpendicularDistance', 'Polygon', 'PolygonGeoJSON', 'Polyline',
+  'InverseVincentyBearing', 'Line', 'NotConvergingError', 'NotMatchingEllipsoidError', 'PerpendicularDistance', 'Polygon', 'PolygonGeoJSON', 'Polyline',
   'PolylineGeoJSON', 'SimplifyBearing', 'SimplifyDouglasPeucker', 'Vincenty'
 ];
 
@@ -35,5 +35,20 @@ describe('Package', () => {
     const cjsDistance = new cjs.Coordinate(19.820664, -155.468066).getDistance(new cjs.Coordinate(20.709722, -156.253333), new cjs.Vincenty());
     assert.equal(esmDistance, 128130.850);
     assert.equal(cjsDistance, esmDistance);
+  });
+
+  it('each build throws its own error classes, recognised by instanceof and by name', () => {
+    for (const build of [esm, cjs]) {
+      const grs80 = build.Ellipsoid.createDefault('GRS-80');
+      assert.throws(
+        () => new build.Vincenty().getDistance(new build.Coordinate(0, 0), new build.Coordinate(1, 1, grs80)),
+        (error: unknown) => error instanceof build.NotMatchingEllipsoidError && error instanceof Error
+          && (error as Error).name === 'NotMatchingEllipsoidError'
+      );
+      assert.throws(
+        () => new build.Vincenty().getDistance(new build.Coordinate(0, 0), new build.Coordinate(0.5, 179.7)),
+        (error: unknown) => error instanceof build.NotConvergingError && (error as Error).name === 'NotConvergingError'
+      );
+    }
   });
 });

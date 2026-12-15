@@ -9,6 +9,8 @@
 import {DistanceInterface} from "./DistanceInterface.js";
 import {Coordinate} from "../Coordinate.js";
 import {MathMore} from "../Functions/MathMore.js";
+import {NotMatchingEllipsoidError} from "../Exception/NotMatchingEllipsoidError.js";
+import {NotConvergingError} from "../Exception/NotConvergingError.js";
 
 export class Vincenty implements DistanceInterface {
 
@@ -16,11 +18,15 @@ export class Vincenty implements DistanceInterface {
    * @param {Coordinate} point1
    * @param {Coordinate} point2
    *
-   * @return number|null
+   * @return number  distance in metres, rounded to the millimetre
+   *
+   * @throws {NotMatchingEllipsoidError} if the points do not use the same ellipsoid
+   * @throws {NotConvergingError} if Vincenty's inverse formula does not converge
+   *                              (nearly antipodal points)
    */
   getDistance(point1: Coordinate, point2: Coordinate): number{
     if (point1.getEllipsoid().getName() !== point2.getEllipsoid().getName()) {
-      return 0;
+      throw new NotMatchingEllipsoidError();
     }
 
     let lat1 = MathMore.deg2rad(point1.getLat());
@@ -85,7 +91,7 @@ export class Vincenty implements DistanceInterface {
     } while (Math.abs(lambda - lambdaP) > 1e-12 && --iterationLimit > 0);
 
     if (iterationLimit === 0) {
-      return 0;
+      throw new NotConvergingError("Vincenty's inverse formula did not converge (nearly antipodal points?)");
     }
 
     let uSq = cosSqAlpha * (a * a - b * b) / (b * b);

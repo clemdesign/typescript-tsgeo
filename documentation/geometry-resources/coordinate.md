@@ -38,7 +38,7 @@ Return the ellipsoid (`Ellipsoid`)
 
 > `getDistance(coordinate: Coordinate, calculator: DistanceInterface)`
 
-Return the distance between this object and _coordinate_ using the _calculator_ (number)
+Return the distance between this object and _coordinate_ using the _calculator_ (number). Throws a `NotMatchingEllipsoidError` if both coordinates do not use the same ellipsoid, and `Vincenty` throws a `NotConvergingError` for nearly antipodal points (see [Errors](../usage/errors.md)).
 
 > `format(formatter: FormatterInterface)`
 

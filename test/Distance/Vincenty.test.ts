@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
-import {Coordinate, Ellipsoid, Vincenty} from 'tsgeo';
-import {assertThrowsNamed, HALEAKALA, MAUNA_KEA, NEAR_ANTIPODAL} from '../helpers.ts';
+import {Coordinate, Ellipsoid, Vincenty, NotConvergingError, NotMatchingEllipsoidError} from 'tsgeo';
+import {HALEAKALA, MAUNA_KEA, NEAR_ANTIPODAL} from '../helpers.ts';
 
 describe('Vincenty', () => {
   const vincenty = new Vincenty();
@@ -43,12 +43,12 @@ describe('Vincenty', () => {
     assert.ok(Math.abs(distance - wgs84 - 165.5) < 0.1, `Clarke 1866 vs WGS-84: ${distance - wgs84} m`);
   });
 
-  it('getDistance() throws NotConvergingError for nearly antipodal points', {todo: 'known bug'}, () => {
-    assertThrowsNamed(() => vincenty.getDistance(...NEAR_ANTIPODAL), 'NotConvergingError');
+  it('getDistance() throws NotConvergingError for nearly antipodal points', () => {
+    assert.throws(() => vincenty.getDistance(...NEAR_ANTIPODAL), NotConvergingError);
   });
 
-  it('getDistance() throws NotMatchingEllipsoidError for different ellipsoids', {todo: 'known bug'}, () => {
+  it('getDistance() throws NotMatchingEllipsoidError for different ellipsoids', () => {
     const grs80 = new Coordinate(52.6, 13.4, Ellipsoid.createDefault('GRS-80'));
-    assertThrowsNamed(() => vincenty.getDistance(new Coordinate(52.5, 13.5), grs80), 'NotMatchingEllipsoidError');
+    assert.throws(() => vincenty.getDistance(new Coordinate(52.5, 13.5), grs80), NotMatchingEllipsoidError);
   });
 });

@@ -89,6 +89,7 @@ export default defineConfig({
             {text: 'Polyline', link: '/usage/polyline'},
             {text: 'Polygon', link: '/usage/polygon'},
             {text: 'Simplify', link: '/usage/simplify'},
+            {text: 'Errors', link: '/usage/errors'},
           ],
         },
         {

@@ -62,7 +62,11 @@ describe('DMS', () => {
     assert.equal(formatter.getLngSuffix(-1), ' W');
   });
 
-  it('setUnits() rejects an unknown unit type', {todo: 'known bug'}, () => {
+  it('setUnits() can be chained', () => {
+    assert.equal(new DMS().setUnits(DMS.UNITS_ASCII).useCardinalLetters(true).format(new Coordinate(18.911306, -155.678268)), '18° 54\' 41" N 155° 40\' 42" W');
+  });
+
+  it('setUnits() rejects an unknown unit type', () => {
     assert.throws(() => new DMS().setUnits('foo'), RangeError);
   });
 

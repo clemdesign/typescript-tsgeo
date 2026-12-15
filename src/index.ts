@@ -56,3 +56,7 @@ export type {SimplifyInterface} from "./Processor/Polyline/SimplifyInterface.js"
 
 // Utilities
 export {PerpendicularDistance} from "./Utility/PerpendicularDistance.js";
+
+// Errors
+export {NotConvergingError} from "./Exception/NotConvergingError.js";
+export {NotMatchingEllipsoidError} from "./Exception/NotMatchingEllipsoidError.js";

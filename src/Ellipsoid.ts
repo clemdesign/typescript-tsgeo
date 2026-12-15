@@ -57,10 +57,16 @@ export class Ellipsoid {
   }
 
   /**
-   * @param {string} name
+   * @param {string} name a predefined ellipsoid: 'WGS-84' (default) or 'GRS-80'
    * @returns {Ellipsoid}
+   * @throws {RangeError} for an unknown name
    */
   static createDefault(name = 'WGS-84'): Ellipsoid {
+    if (!Object.hasOwn(Ellipsoid.configs, name)) {
+      const names = Object.keys(Ellipsoid.configs).map((key) => `"${key}"`).join(', ');
+      throw new RangeError(`Unknown ellipsoid "${name}": use one of ${names}`);
+    }
+
     const config = (Ellipsoid.configs as any)[name];
     return Ellipsoid.createFromArray(config);
   }

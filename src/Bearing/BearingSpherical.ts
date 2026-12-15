@@ -72,7 +72,10 @@ export class BearingSpherical implements BearingInterface {
     let lambda = MathMore.deg2rad(point.getLng());
 
     let phi2 = Math.asin(Math.sin(phi) * Math.cos(D) + Math.cos(phi) * Math.sin(D) * Math.cos(B));
-    let lambda2 = lambda + Math.atan2(Math.sin(B) * Math.sin(D) * Math.cos(phi), Math.cos(D) - Math.sin(phi) * Math.sin(phi));
+    let lambda2 = lambda + Math.atan2(Math.sin(B) * Math.sin(D) * Math.cos(phi), Math.cos(D) - Math.sin(phi) * Math.sin(phi2));
+
+    // normalise the longitude to [-180, 180)
+    lambda2 = MathMore.fmod(lambda2 + 3 * Math.PI, 2 * Math.PI) - Math.PI;
 
     return new Coordinate(MathMore.rad2deg(phi2), MathMore.rad2deg(lambda2));
   }

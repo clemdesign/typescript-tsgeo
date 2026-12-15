@@ -32,6 +32,8 @@ let coordinate2 = new Coordinate(20.709722, -156.253333); // Haleakala Summit
 console.log(coordinate1.getDistance(coordinate2, new Haversine())); // returns 128384.515 (meters; ≈128 kilometers)
 ```
 
+Both points must use the same ellipsoid, otherwise `getDistance()` throws a `NotMatchingEllipsoidError`. Vincenty's formula is iterative: for nearly antipodal points it does not converge and throws a `NotConvergingError`, while Haversine always returns a result. See [Errors](errors.md).
+
 More complex operations are possible. Please visit the following sections.
 
 ## In this section
@@ -40,3 +42,4 @@ More complex operations are possible. Please visit the following sections.
 - [Polyline](polyline.md)
 - [Polygon](polygon.md)
 - [Simplify](simplify.md)
+- [Errors](errors.md)

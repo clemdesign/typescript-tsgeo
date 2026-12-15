@@ -1,6 +1,6 @@
 /**
- * Calculation of bearing between two points using a
- * simple spherical model of the earth.
+ * Calculation of bearing between two points, and of destination points,
+ * on an ellipsoidal model of the earth (Vincenty's formulae).
  *
  * @author    clemdesign <contact@clemdesign.fr>
  * @license   https://opensource.org/licenses/MIT
@@ -12,6 +12,7 @@ import {MathMore} from "../Functions/MathMore.js";
 import {BearingInterface} from "./BearingInterface.js";
 import {DirectVincentyBearing} from "./DirectVincentyBearing.js";
 import {InverseVincentyBearing} from "./InverseVincentyBearing.js";
+import {NotConvergingError} from "../Exception/NotConvergingError.js";
 
 export class BearingEllipsoidal implements BearingInterface {
   /**
@@ -25,14 +26,12 @@ export class BearingEllipsoidal implements BearingInterface {
    *
    * @param {Coordinate} point1
    * @param {Coordinate} point2
-   * @returns {number} Bearing Angle
+   * @returns {number} Bearing Angle, in [0, 360); 0 for two equal points
+   * @throws {NotConvergingError} if Vincenty's inverse formula does not converge
+   *                              (nearly antipodal points)
    */
   calculateBearing(point1: Coordinate, point2: Coordinate): number {
-    let inverseVincenty = this.inverseVincenty(point1, point2);
-
-    if(inverseVincenty === null) return -999;
-
-    return inverseVincenty.getBearingInitial();
+    return this.inverseVincenty(point1, point2).getBearingInitial();
   }
 
   /**
@@ -40,14 +39,12 @@ export class BearingEllipsoidal implements BearingInterface {
    *
    * @param {Coordinate} point1
    * @param {Coordinate} point2
-   * @returns {number}
+   * @returns {number} Bearing Angle, in [0, 360); 0 for two equal points
+   * @throws {NotConvergingError} if Vincenty's inverse formula does not converge
+   *                              (nearly antipodal points)
    */
   calculateFinalBearing(point1: Coordinate, point2: Coordinate): number {
-    let inverseVincenty = this.inverseVincenty(point1, point2);
-
-    if(inverseVincenty === null) return -999;
-
-    return inverseVincenty.getBearingFinal();
+    return this.inverseVincenty(point1, point2).getBearingFinal();
   }
 
   /**
@@ -118,7 +115,7 @@ export class BearingEllipsoidal implements BearingInterface {
     } while (Math.abs(omega - omega_s) > 1e-12 && ++iterations < 200);
 
     if (iterations >= 200) {
-      throw null;
+      throw new NotConvergingError("Vincenty's direct formula did not converge");
     }
 
     let tmp = sinU1 * sin_omega - cosU1 * cos_omega * cos_alpha1;
@@ -137,11 +134,7 @@ export class BearingEllipsoidal implements BearingInterface {
     );
   }
 
-  private inverseVincenty(point1: Coordinate | null, point2: Coordinate | null): InverseVincentyBearing | null {
-
-    if((point1 === null) || (point2 === null)){
-      return null;
-    }
+  private inverseVincenty(point1: Coordinate, point2: Coordinate): InverseVincentyBearing {
 
     let phi1 = MathMore.deg2rad(point1.getLat());
     let phi2 = MathMore.deg2rad(point2.getLat());
@@ -185,7 +178,8 @@ export class BearingEllipsoidal implements BearingInterface {
       sin_omega = Math.sqrt(sinSq_omega);
 
       if (sin_omega == 0) {
-        return null;
+        // equal points: no direction, bearings set to 0 (as BearingSpherical)
+        return new InverseVincentyBearing(0, 0, 0);
       }
 
       cos_omega = sinU1 * sinU2 + cosU1 * cosU2 * cos_lambda;
@@ -204,7 +198,7 @@ export class BearingEllipsoidal implements BearingInterface {
     } while (Math.abs(lambda - lambda_p) > 1e-12 && ++iterations < 200);
 
     if (iterations >= 200) {
-      return null;
+      throw new NotConvergingError("Vincenty's inverse formula did not converge (nearly antipodal points?)");
     }
 
     let uSq = cosSq_alpha * (a * a - b * b) / (b * b);

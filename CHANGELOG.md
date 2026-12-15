@@ -4,22 +4,6 @@ All notable changes to `clemdesign/tsgeo` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) principles.
 
-## [Unreleased]
-
-### Added
-
-- Documentation site built with VitePress from `documentation/` and published on GitHub Pages: https://clemdesign.github.io/typescript-tsgeo/
-- Interactive demo on the documentation site (Demo section), comparing the methods side by side: distances, bearings, formatting, polyline and polygon, simplification
-- "Try it" demos embedded in the documentation pages Line length, Polyline, Polygon, Simplify, Ellipsoid and Format and Output > Coordinate
-
-### Changed
-
-- `homepage` of the package points to the documentation site
-
-### Fixed
-
-- Documentation: `Array<…>` return types were hidden on GitHub (read as HTML tags)
-
 ## [2.0.0] - Unreleased
 
 Breaking release: the package now has a single entry point. See "Migrating from 1.x" below.
@@ -31,6 +15,11 @@ Breaking release: the package now has a single entry point. See "Migrating from 
 - User documentation in `documentation/`
 - Single entry point `src/index.ts`: `import {Coordinate, Vincenty} from "tsgeo"`
 - ES modules and CommonJS builds (`dist/esm`, `dist/cjs`), resolved through the `exports` field of `package.json`
+- Error classes `NotConvergingError` and `NotMatchingEllipsoidError` (see "Errors" in the documentation)
+- Unit tests (`npm test`, one test file per class, run on the built package) with code coverage (`npm run test:coverage`), and continuous integration
+- Documentation site built with VitePress from `documentation/` and published on GitHub Pages: https://clemdesign.github.io/typescript-tsgeo/
+- Interactive demo on the documentation site (Demo section), comparing the methods side by side: distances, bearings, formatting, polyline and polygon, simplification
+- "Try it" demos embedded in the documentation pages Line length, Polyline, Polygon, Simplify, Ellipsoid and Format and Output > Coordinate
 
 ### Changed
 
@@ -38,8 +27,16 @@ Breaking release: the package now has a single entry point. See "Migrating from 
 - **Breaking**: the GeoJSON formatters and formatter interfaces are exported with the geometry as prefix (see the table below)
 - **Breaking**: the class of `Bearing/BearingEllipsoidal` is now named `BearingEllipsoidal` (it was wrongly named `BearingSpherical`)
 - **Breaking**: Node.js 22 or later is required; the compiled code targets ES2022
+- **Breaking**: `Vincenty.getDistance()` throws a `NotConvergingError` when the formula does not converge (nearly antipodal points); it returned `0`
+- **Breaking**: `Vincenty.getDistance()` and `Haversine.getDistance()` throw a `NotMatchingEllipsoidError` when both points do not use the same ellipsoid; they returned `0`
+- **Breaking**: `BearingEllipsoidal` throws a `NotConvergingError` when Vincenty's formulae do not converge; the bearings were `-999` and the destination methods threw `null`
+- **Breaking**: `setUnits()` of `DecimalMinutes` and `DMS` throws a `RangeError` for an unknown units type; it returned `null`. Its return type is now `DecimalMinutes` / `DMS`, so it can be chained
+- **Breaking**: `Polygon.getArea()` returns the area on the sphere (spherical excess, great circle edges) instead of a planar approximation centred on the first point: the result no longer depends on the first point nor on the direction of the points (documentation example: 17 773.26 → 17 805.02 km²)
+- **Breaking**: the GeoJSON output of `Polygon` closes the ring (the first point is repeated at the end), as RFC 7946 requires
 - `package.json` is at the repository root; `dist/` is no longer versioned and is built before each publication
 - TypeScript 2.5 → 7.0
+- `Ellipsoid.createDefault()` throws a `RangeError` naming the accepted ellipsoids for an unknown name (it threw an unclear `TypeError`)
+- `homepage` of the package points to the documentation site
 
 ### Removed
 
@@ -51,6 +48,11 @@ Breaking release: the package now has a single entry point. See "Migrating from 
 - GeoJSON output of `Polyline`: coordinates are no longer nested in an extra array
 - README published on npmjs.com is now the repository README (it was an outdated copy)
 - `geolocation` keyword typo in the package metadata
+- `BearingSpherical.calculateBearing()` threw a `RangeError` for every bearing between 180° and 360°, and `calculateFinalBearing()` always did
+- `BearingSpherical.calculateDestination()` returned a wrong longitude (a destination requested at 1000 km could land 930 km away) and did not normalise it to [-180, 180]
+- `BearingEllipsoidal` returned `-999` for two equal points; the bearings are now `0`, as with `BearingSpherical`
+- `SimplifyBearing` gave wrong results on tracks with repeated points (a stop on a GPS track): consecutive equal points are now removed first
+- Documentation: `Array<…>` return types were hidden on GitHub (read as HTML tags)
 
 ### Migrating from 1.x
 

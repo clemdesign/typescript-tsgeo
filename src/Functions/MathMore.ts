@@ -66,43 +66,19 @@ export class MathMore {
   }
 
   /**
-   * Returns the floating point remainder (modulo) of the division of the arguments
+   * Returns the floating point remainder (modulo) of the division of the
+   * arguments, with the sign of the dividend (like PHP's fmod()).
+   *
+   * JavaScript's `%` operator already behaves this way on floating point
+   * numbers. The former port of locutus' fmod() rounded the result with
+   * toFixed(), which throws a RangeError for many inputs (bearings between
+   * 180° and 360°, for instance).
    *
    * @param {number} x
    * @param {number} y
    * @returns {number}
    */
-  static fmod (x:number, y:number):number {
-    //  discuss at: http://locutus.io/php/fmod/
-    // original by: Onno Marsman (https://twitter.com/onnomarsman)
-    //    input by: Brett Zamir (http://brett-zamir.me)
-    // bugfixed by: Kevin van Zonneveld (http://kvz.io)
-    //   example 1: fmod(5.7, 1.3)
-    //   returns 1: 0.5
-    let tmp;
-    let tmp2;
-    let p = 0;
-    let pY = 0;
-    let l = 0.0;
-    let l2 = 0.0;
-    tmp = x.toExponential().match(/^.\.?(.*)e(.+)$/);
-    if(tmp === null){ return 0; }
-    p = parseInt(tmp[2], 10) - (tmp[1] + '').length;
-    tmp = y.toExponential().match(/^.\.?(.*)e(.+)$/);
-    if(tmp === null){ return 0; }
-    pY = parseInt(tmp[2], 10) - (tmp[1] + '').length;
-    if (pY > p) {
-      p = pY
-    }
-    tmp2 = (x % y);
-    if (p < -100 || p > 20) {
-      // toFixed will give an out of bound error so we fix it like this:
-      l = Math.round(Math.log(tmp2) / Math.log(10));
-      l2 = Math.pow(10, l);
-      return parseFloat((tmp2 / l2).toFixed(l - p)) * l2;
-    } else {
-      return parseFloat(tmp2.toFixed(-p));
-    }
+  static fmod(x: number, y: number): number {
+    return x % y;
   }
-
 }

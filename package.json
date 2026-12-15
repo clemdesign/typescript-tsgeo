@@ -53,7 +53,7 @@
     "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/write-cjs-package.mjs",
     "typecheck": "tsc -p tsconfig.json && tsc -p test/tsconfig.json",
     "test": "npm run build && node --test --test-reporter=./test/reporter.mjs \"test/**/*.test.ts\"",
-    "test:coverage": "npm run build && node --test --test-reporter=./test/reporter.mjs --experimental-test-coverage --test-coverage-include=\"dist/esm/**\" \"test/**/*.test.ts\"",
+    "test:coverage": "npm run build && node --test --test-reporter=./test/reporter.mjs --experimental-test-coverage --test-coverage-include=\"dist/esm/**\" --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=90 \"test/**/*.test.ts\"",
     "check:package": "publint --strict && attw --pack .",
     "prepublishOnly": "npm run build && npm run check:package --dry-run=false",
     "docs:dev": "vitepress dev documentation",

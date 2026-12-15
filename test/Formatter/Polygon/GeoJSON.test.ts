@@ -23,7 +23,7 @@ describe('PolygonGeoJSON', () => {
     assert.equal(shape.format(new PolygonGeoJSON()), new PolygonGeoJSON().format(shape));
   });
 
-  it('format() closes the ring (RFC 7946)', {todo: 'known bug'}, () => {
+  it('format() closes the ring (RFC 7946)', () => {
     assert.equal(
       new PolygonGeoJSON().format(polygon(square)),
       '{"type":"Polygon","coordinates":[[[20,10],[40,20],[40,30],[20,30],[20,10]]]}'

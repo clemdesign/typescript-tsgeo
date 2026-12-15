@@ -9,6 +9,7 @@
 import {DistanceInterface} from "./DistanceInterface.js";
 import {Coordinate} from "../Coordinate.js";
 import {MathMore} from "../Functions/MathMore.js";
+import {NotMatchingEllipsoidError} from "../Exception/NotMatchingEllipsoidError.js";
 
 export class Haversine implements DistanceInterface {
 
@@ -16,11 +17,13 @@ export class Haversine implements DistanceInterface {
    * @param {Coordinate} point1
    * @param {Coordinate} point2
    *
-   * @return number|null
+   * @return number  distance in metres, rounded to the millimetre
+   *
+   * @throws {NotMatchingEllipsoidError} if the points do not use the same ellipsoid
    */
   getDistance(point1: Coordinate, point2: Coordinate): number {
     if (point1.getEllipsoid().getName() !== point2.getEllipsoid().getName()) {
-      return 0;
+      throw new NotMatchingEllipsoidError();
     }
 
     let lat1 = MathMore.deg2rad(point1.getLat());

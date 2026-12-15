@@ -122,12 +122,13 @@ export class DecimalMinutes implements FormatterInterface {
   }
 
   /**
-   * @param {string} type
+   * @param {string} type DecimalMinutes.UNITS_UTF8 or DecimalMinutes.UNITS_ASCII
    * @returns {DecimalMinutes}
+   * @throws {RangeError} for an unknown units type
    */
-  setUnits(type: string): DecimalMinutes | null {
+  setUnits(type: string): DecimalMinutes {
     if (!(type in this.units)) {
-      return null
+      throw new RangeError(`Unknown units type "${type}": use DecimalMinutes.UNITS_UTF8 or DecimalMinutes.UNITS_ASCII`);
     }
 
     this.unitType = type;

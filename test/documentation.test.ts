@@ -6,8 +6,9 @@
 import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
 import {
-  Coordinate, CoordinateGeoJSON, DecimalDegrees, DecimalMinutes, DMS, Haversine, Line, Polygon,
-  PolygonGeoJSON, Polyline, PolylineGeoJSON, SimplifyBearing, SimplifyDouglasPeucker, Vincenty
+  Coordinate, CoordinateGeoJSON, DecimalDegrees, DecimalMinutes, DMS, Ellipsoid, Haversine, Line,
+  NotConvergingError, NotMatchingEllipsoidError, Polygon, PolygonGeoJSON, Polyline, PolylineGeoJSON,
+  SimplifyBearing, SimplifyDouglasPeucker, Vincenty
 } from 'tsgeo';
 
 function segmentLines(geometry: Polyline | Polygon): Array<string> {
@@ -86,7 +87,7 @@ describe('Documentation examples', () => {
       assert.equal(
         'Polygon Area = ' + (polygon.getArea() / 1000000) + ' km²,\n' +
         'Perimeter = ' + (polygon.getPerimeter(new Vincenty()) / 1000) + ' km',
-        'Polygon Area = 17773.260742317438 km²,\nPerimeter = 742.16571 km'
+        'Polygon Area = 17805.02464239773 km²,\nPerimeter = 742.16571 km'
       );
     });
   });
@@ -110,6 +111,29 @@ describe('Documentation examples', () => {
       const simplified = new SimplifyBearing(10).simplify(track);
       assert.deepEqual(simplified.getPoints().map((point) => point.getLat() + ', ' + point.getLng()),
         ['52.5, 13.5', '52.7, 13.52', '52.9, 13.7']);
+    });
+  });
+
+  describe('usage/errors.md', () => {
+    it('NotConvergingError: fallback on Haversine', () => {
+      const point1 = new Coordinate(0, 0);
+      const point2 = new Coordinate(0.5, 179.7);
+      let distance: number;
+      try {
+        distance = point1.getDistance(point2, new Vincenty());
+      } catch (error) {
+        if (!(error instanceof NotConvergingError)) {
+          throw error;
+        }
+        distance = point1.getDistance(point2, new Haversine());
+      }
+      assert.equal(distance, 19950277.254);
+    });
+
+    it('NotMatchingEllipsoidError', () => {
+      const point1 = new Coordinate(52.5, 13.5);
+      const point2 = new Coordinate(52.6, 13.4, Ellipsoid.createDefault('GRS-80'));
+      assert.throws(() => point1.getDistance(point2, new Vincenty()), NotMatchingEllipsoidError);
     });
   });
 
@@ -157,7 +181,7 @@ describe('Documentation examples', () => {
     polygon.addPoint(new Coordinate(20, 40));
     polygon.addPoint(new Coordinate(30, 40));
     polygon.addPoint(new Coordinate(30, 20));
-    const expected = '{"type":"Polygon","coordinates":[[[20,10],[40,20],[40,30],[20,30]]]}';
+    const expected = '{"type":"Polygon","coordinates":[[[20,10],[40,20],[40,30],[20,30],[20,10]]]}';
     assert.equal(new PolygonGeoJSON().format(polygon), expected);
     assert.equal(polygon.format(new PolygonGeoJSON()), expected);
   });

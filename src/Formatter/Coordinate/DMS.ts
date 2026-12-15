@@ -120,12 +120,13 @@ export class DMS implements FormatterInterface {
   }
 
   /**
-   * @param {string} type
-   * @returns {DecimalMinutes}
+   * @param {string} type DMS.UNITS_UTF8 or DMS.UNITS_ASCII
+   * @returns {DMS}
+   * @throws {RangeError} for an unknown units type
    */
-  setUnits(type: string): DMS | null {
+  setUnits(type: string): DMS {
     if (!(type in this.units)) {
-      return null
+      throw new RangeError(`Unknown units type "${type}": use DMS.UNITS_UTF8 or DMS.UNITS_ASCII`);
     }
 
     this.unitType = type;

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
-import {BearingEllipsoidal, Coordinate, Ellipsoid, Vincenty} from 'tsgeo';
-import {assertAngleClose, assertClose, assertPosition, assertThrowsNamed, NEAR_ANTIPODAL} from '../helpers.ts';
+import {BearingEllipsoidal, Coordinate, Ellipsoid, Vincenty, NotConvergingError} from 'tsgeo';
+import {assertAngleClose, assertClose, assertPosition, NEAR_ANTIPODAL} from '../helpers.ts';
 
 // `throw null` when the direct formula does not converge has no test: no
 // realistic input makes that iteration fail.
@@ -77,17 +77,17 @@ describe('BearingEllipsoidal', () => {
     assertClose(bearing.calculateDestinationFinalBearing(start, 60, 500000), bearing.calculateFinalBearing(start, destination), 1e-6);
   });
 
-  it('calculateBearing() of two equal points is 0', {todo: 'known bug'}, () => {
+  it('calculateBearing() of two equal points is 0', () => {
     assert.equal(bearing.calculateBearing(start, new Coordinate(52.5, 13.5)), 0);
     assert.equal(bearing.calculateFinalBearing(start, new Coordinate(52.5, 13.5)), 0);
   });
 
-  it('calculateBearing() throws NotConvergingError for nearly antipodal points', {todo: 'known bug'}, () => {
-    assertThrowsNamed(() => bearing.calculateBearing(...NEAR_ANTIPODAL), 'NotConvergingError');
-    assertThrowsNamed(() => bearing.calculateFinalBearing(...NEAR_ANTIPODAL), 'NotConvergingError');
+  it('calculateBearing() throws NotConvergingError for nearly antipodal points', () => {
+    assert.throws(() => bearing.calculateBearing(...NEAR_ANTIPODAL), NotConvergingError);
+    assert.throws(() => bearing.calculateFinalBearing(...NEAR_ANTIPODAL), NotConvergingError);
   });
 
-  it('calculateDestination() does not throw a RangeError for extreme values', {todo: 'known bug'}, () => {
+  it('calculateDestination() does not throw a RangeError for extreme values', () => {
     assert.doesNotThrow(() => bearing.calculateDestination(new Coordinate(10, 10), 271, 1e300));
   });
 });

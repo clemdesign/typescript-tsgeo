@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
-import {Coordinate, Haversine, Polygon, Vincenty} from 'tsgeo';
+import {Coordinate, Ellipsoid, Haversine, Polygon, Vincenty} from 'tsgeo';
 import type {PolygonFormatterInterface} from 'tsgeo';
 import {assertClose, polygon, polyline, positions, SAMPLE_POINTS} from './helpers.ts';
 
@@ -44,8 +44,19 @@ describe('Polygon', () => {
     assertClose(polygon([[0, 0], [0, 1]]).getPerimeter(new Haversine()), 2 * 111195.08, 1e-6);
   });
 
-  it('getArea() matches the documentation (17 773.260742 km²)', () => {
-    assertClose(polygon(SAMPLE_POINTS).getArea(), 17773260742.317436, 1e-3);
+  it('getArea() matches the documentation (17 805.024642 km²)', () => {
+    assertClose(polygon(SAMPLE_POINTS).getArea(), 17805024642.397728, 1e-2);
+  });
+
+  it('getArea() of an octant of the sphere is πR²/2 (spherical area)', () => {
+    const radius = Ellipsoid.createDefault().getArithmeticMeanRadius();
+    assertClose(polygon([[0, 0], [0, 90], [90, 0]]).getArea(), Math.PI * radius ** 2 / 2, 1);
+  });
+
+  it('getArea() of a concave polygon does not depend on the first point', () => {
+    const area = polygon([[0, 0], [0, 2], [1, 1], [2, 2], [2, 0]]).getArea();
+    assertClose(area, 37089265294.70888, 1e-2);
+    assertClose(polygon([[1, 1], [2, 2], [2, 0], [0, 0], [0, 2]]).getArea(), area, 1e-2);
   });
 
   it('getArea() of fewer than 3 points is 0', () => {
@@ -63,7 +74,7 @@ describe('Polygon', () => {
     assertClose(reverse, area, 1e-3);
   });
 
-  it('getArea() does not depend on the first point', {todo: 'known bug'}, () => {
+  it('getArea() does not depend on the first point', () => {
     const shape = polygon(SAMPLE_POINTS);
     assertClose(shape.getReverse().getArea(), shape.getArea(), 1);
   });

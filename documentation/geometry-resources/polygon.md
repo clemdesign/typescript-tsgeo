@@ -57,6 +57,8 @@ Return the perimeter of the `Polygon` in meter using the _calculator_. (number)
 
 Return the area of the `Polygon` in square meter (m²). (number)
 
+The area is computed on a sphere (the arithmetic mean radius of the first point's ellipsoid), with great circle edges: it does not depend on the first point nor on the direction of the points. The polygon must be simple (no crossing edges) and smaller than a hemisphere. Returns 0 for fewer than 3 points.
+
 > `getReverse()`
 
 Return a `Polygon` of where the points are reversed (`Polygon`)
