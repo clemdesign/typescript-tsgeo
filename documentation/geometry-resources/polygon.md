@@ -1,7 +1,5 @@
 # Polygon
 
-_Version: 1.1.0_
-
 A `Polygon` consists of an ordered list of locations (coordinates) like `Polyline` but its start and end points are connected.
 
 ## Public Methods

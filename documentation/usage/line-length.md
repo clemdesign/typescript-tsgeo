@@ -1,7 +1,5 @@
 # Line length
 
-_Version: 1.1.0_
-
 There is an sample to compute a ellipsoid line length using **TsGeo**.
 
 The Vincenty's formula is used.

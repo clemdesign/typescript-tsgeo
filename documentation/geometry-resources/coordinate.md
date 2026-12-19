@@ -1,7 +1,5 @@
 # Coordinate
 
-_Version: 1.1.0_
-
 The `Coordinate` class is the most important class of **TsGeo** and provides the base for all features.
 
 It’s a representation of a geographic location and consists of three parts:

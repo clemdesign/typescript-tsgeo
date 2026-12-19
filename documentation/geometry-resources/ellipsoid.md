@@ -1,7 +1,5 @@
 # Ellipsoid
 
-_Version: 1.1.0_
-
 An ellipsoid is a mathematically defined approximation of the earth’s surface. `Ellipsoid` class is this representation.
 
 An ellipsoid is defined by two parameters:

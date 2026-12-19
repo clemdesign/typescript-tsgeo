@@ -1,7 +1,5 @@
 # Polygon
 
-_Version: 1.1.0_
-
 There is an sample to get polygon segment lengths, area and perimeter using **TsGeo**.
 
 The Vincenty's formula is used.

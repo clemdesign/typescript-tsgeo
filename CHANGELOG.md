@@ -4,7 +4,7 @@ All notable changes to `clemdesign/tsgeo` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) principles.
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-19
 
 Breaking release: the package now has a single entry point. See "Migrating from 1.x" below.
 

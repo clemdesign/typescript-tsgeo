@@ -1,7 +1,5 @@
 # Line
 
-_Version: 1.1.0_
-
 A `Line` class consists of two points, i. e. instances of the Coordinate class.
 
 ## Public Methods

@@ -1,7 +1,5 @@
 # Polyline
 
-_Version: 1.1.0_
-
 There is an sample to get a polyline length using **TsGeo**.
 
 The Vincenty's formula is used.

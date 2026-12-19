@@ -1,7 +1,5 @@
 # Polyline
 
-_Version: 1.1.0_
-
 A `Polyline` class consists of an ordered list of locations (coordinates).
 
 ## Public Methods
